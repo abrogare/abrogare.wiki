@@ -16,13 +16,13 @@ in the repo (kept current there — this page summarizes the state as of
 | Intelius | ❌ Login-gated SPA | ❌ Same | No anonymous opt-out path exists; won't create accounts |
 | PublicDataUSA | ❌ Domain unreachable (DNS SERVFAIL) | — | Appears dead independent of network filtering |
 | Radaris | Manual only | Manual only | Requires out-of-band email confirmation; too identity-flow-heavy to safely automate |
-| USPhonebook | ❌ reCAPTCHA + email 2nd step | ❌ Same | Name-search flow has non-standard field behavior, needs dedicated work — next in line for the FlareSolverr+cheerio pattern |
+| USPhonebook | ✅ Working (Playwright + cheerio, live JS interaction) | ❌ reCAPTCHA on opt-out, fails closed | Third broker with real search (added 2026-09-09) |
 | Whitepages | ❌ Search route Cloudflare-blocked (IP-level, no CAPTCHA even reached) | ❌ Same | Homepage now returns 200 but the actual search route is still blocked — re-confirmed 2026-09-09, not resolved |
 | ClustrMaps | Not testable | Not testable | DNS-sinkholed to `0.0.0.0` on the network this was tested from |
 
 ## Summary
 
-- **2 of 12** brokers have real, working, live-verified search.
+- **3 of 12** brokers have real, working, live-verified search.
 - **0 of 12** brokers have completed a real removal submission — every path
   either has no confirmed match to act on, or correctly refuses at an
   active CAPTCHA/reCAPTCHA/account-gate step.

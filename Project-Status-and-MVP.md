@@ -13,7 +13,7 @@ meaningful fraction of target brokers, unattended, repeatably.
 
 | Requirement | Status |
 |---|---|
-| Real working search for 6+/12 brokers | ❌ 2/12 (`advancedbackgroundchecks`, `spokeo`) |
+| Real working search for 6+/12 brokers | ❌ 3/12 (`advancedbackgroundchecks`, `spokeo`, `usphonebook`) |
 | At least one verified real removal submission | ❌ Zero — every path either has no confirmed match to gate on, or correctly refuses on CAPTCHA/account-gate |
 | Real-browser CAPTCHA/Turnstile solver | ✅ Built and live-verified (EzSolver-compatible), wired into one adapter as reference |
 | Email-based removal path | ❌ Not started (now demoted to last resort) |
@@ -44,9 +44,9 @@ covers:
    proven working end-to-end, but its wired adapter (That's Them) currently
    returns a flat CloudFront 403 before its Turnstile challenge is even
    served — a real-broker live proof is still pending a reachable gate.
-2. **USPhonebook search parsing** — apply the proven FlareSolverr-raw-HTML +
-   cheerio pattern (already working for 2 brokers) to the last broker known
-   to be FlareSolverr-reachable.
+2. **USPhonebook search parsing** — ✅ done (2026-09-09). All 3 brokers
+   previously known to be FlareSolverr/browser-reachable now have real
+   search.
 3. **Thread a matched candidate's URL from `search()` into `optOut()`** —
    needed for Spokeo, whose opt-out requires a broker-issued per-listing
    URL that a bare profile can't supply. Real engine-interface change, not
