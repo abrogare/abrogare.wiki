@@ -43,14 +43,31 @@ automated interaction here exists exclusively for the user's own opt-out,
 never for scraping broker data. Flagged explicitly so it's visible to
 contributors and self-hosters, not left implicit.
 
-## Anti-bot policy (hard line, not a tradeoff)
+## Anti-bot / CAPTCHA policy (revised 2026-09-09)
 
-**This project never attempts to bypass an active CAPTCHA, Turnstile, or
-reCAPTCHA challenge.** When one is detected, the adapter fails closed to
-`requires_manual_verification` — a human must complete that step, or that
-broker is simply not automatable for now. See
-[Broker Coverage Status](Broker-Coverage-Status) for how many brokers this
-currently affects (7 of 12).
+**Bypass anti-bot challenges — including interactive CAPTCHA/Turnstile/
+reCAPTCHA — using a real-browser-based, locally-run solver when one is
+available and working** (e.g. a self-hosted
+[EzSolver](https://github.com/ismoiloffS/EzSolver) or
+[Theyka/Turnstile-Solver](https://github.com/Theyka/Turnstile-Solver)
+instance — same self-hosted-HTTP-service pattern already used for
+FlareSolverr). This reverses the project's original hard "never bypass"
+line after a live broker survey found 7 of 12 target brokers blocked
+specifically by Cloudflare/Turnstile on their web forms — the single
+largest blocker category by far.
+
+**Still a hard line, unchanged:** no third-party paid CAPTCHA-solving API
+(2Captcha, CapSolver, Scrappey, etc.) — sending the challenge/traffic to an
+external company reintroduces exactly the third-party-trust problem this
+project exists to avoid. If no working local solver exists for a given
+challenge type, the adapter still fails closed to
+`requires_manual_verification` — never guess, fabricate, or retry
+indefinitely.
+
+**Email-based removal is now the last resort**, not the primary anti-bot
+workaround — used only when no technical path (API, or form with/without
+anti-bot solving) is viable at all. See
+[Project Status & MVP](Project-Status-and-MVP) for current priority order.
 
 ## Data handling
 

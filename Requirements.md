@@ -12,12 +12,17 @@ in the repo — this page is a summary.
 - Support multiple people with typed relationships as a match signal.
 - Persist PII across runs, encrypted at rest, user's choice of backend.
 - Dry-run mode (read-only search, no submission) by default.
-- Never bypass CAPTCHA/Turnstile/reCAPTCHA — fail closed instead.
-- Support API > form > email removal methods, in that priority order.
+- Bypass CAPTCHA/Turnstile/reCAPTCHA using a real-browser, locally-run
+  solver when one is available (revised 2026-09-09) — fail closed only when
+  no working solver exists for that challenge type.
+- Support form (bypassing anti-bot where possible) > API > email removal
+  methods, in that priority order — email is now the last resort.
 
 ## Should-have (not yet built)
 
-- Email-based removal path.
+- CAPTCHA/Turnstile solver integration (real-browser-based) — now the
+  higher-leverage near-term unlock per the revised anti-bot policy.
+- Email-based removal path — demoted to last-resort fallback.
 - Scheduled/recurring re-runs.
 - Packaged distribution (not just "clone and build").
 

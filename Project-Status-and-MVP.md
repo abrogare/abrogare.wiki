@@ -32,16 +32,19 @@ covers:
 - CI/security hygiene — Dependabot, secret scanning, CodeQL, branch
   protection, 112 passing tests, all on free GitHub tooling.
 
-## Immediate priorities (in order)
+## Immediate priorities (in order, revised 2026-09-09)
 
-1. **Email-based removal path** — highest leverage; unblocks brokers no
-   amount of browser-automation engineering can (7/12 are Cloudflare/
-   Turnstile-blocked on web forms specifically).
+1. **Integrate a real-browser CAPTCHA/Turnstile solver** — now the
+   highest-leverage unlock per the revised anti-bot policy (see
+   [Threat Model & Security](Threat-Model-and-Security)); 7/12 brokers are
+   Cloudflare/Turnstile-blocked on web forms specifically.
 2. **Spokeo / USPhonebook search parsing** — apply the proven
    FlareSolverr-raw-HTML + cheerio pattern already working for Advanced
    Background Checks.
 3. **A first real, verified removal submission** end to end.
 4. **Scheduling** — even a documented cron recipe using the existing CLI.
+5. **Email-based removal path** — demoted to last-resort fallback for
+   brokers where no technical bypass path exists at all.
 
 See [Broker Coverage Status](Broker-Coverage-Status) for the live,
 per-broker breakdown.

@@ -42,9 +42,13 @@ protection — a PR cannot merge without it passing.
    direct-HTML-parsing pattern (see
    [Architecture & Design](Architecture-and-Design)) rather than fighting
    Playwright re-navigation.
-3. If you hit an active CAPTCHA/Turnstile/reCAPTCHA, the adapter must detect
-   it and fail closed to `requires_manual_verification` — never attempt to
-   solve or bypass it.
+3. If you hit an active CAPTCHA/Turnstile/reCAPTCHA, attempt to bypass it
+   using a real-browser, locally-run solver (e.g. a self-hosted EzSolver or
+   Theyka/Turnstile-Solver instance) if one is available and working
+   (revised 2026-09-09 — see [Threat Model & Security](Threat-Model-and-Security)).
+   Never use a third-party paid CAPTCHA-solving API. If no working solver
+   exists for that challenge type, fail closed to
+   `requires_manual_verification`.
 4. Write the adapter's `search()`/`optOut()` against a real saved HTML
    fixture from the live site, TDD-first.
 5. Update `docs/BROKER_STATUS.md` honestly — a broker that doesn't work is

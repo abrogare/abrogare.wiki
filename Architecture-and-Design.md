@@ -40,13 +40,17 @@ chokepoint (`runRemoval()`), not left to per-adapter discipline.
   own encrypted file or BWS secret — never shared database rows behind an
   access-control check. An entire category of leak bug simply can't exist
   this way.
-- **Method priority: API > form > email.** APIs essentially don't exist for
-  these brokers in practice; forms are the most anti-bot-fragile channel;
-  email (formal GDPR/CCPA requests) is the fallback for Cloudflare/
-  Turnstile-blocked brokers.
-- **Never bypass CAPTCHA/Turnstile/reCAPTCHA.** A hard line, not a
-  cost/effort tradeoff — verified in adapter code that this is detected and
-  refused, not worked around.
+- **Method priority: form (bypassing anti-bot where a solver exists) > API >
+  email, last resort (revised 2026-09-09).** Previously API > form > email
+  with email as the anti-bot fallback; reversed after finding 7/12 brokers
+  blocked specifically by Cloudflare/Turnstile.
+- **Anti-bot policy: bypass with a real, locally-run solver when available
+  (revised 2026-09-09).** Originally a hard "never bypass" line. Still
+  forbidden: any third-party paid CAPTCHA-solving API — only real-browser,
+  self-hosted solvers (e.g. EzSolver, Theyka/Turnstile-Solver) are in scope,
+  following the same self-hosted-HTTP-service pattern as FlareSolverr. Still
+  required: fail closed to `requires_manual_verification` if no working
+  solver exists for a given challenge type.
 - **FlareSolverr + direct HTML parsing, not Playwright re-navigation.**
   Passive Cloudflare JS challenges are solved via FlareSolverr; the reliable
   pattern is parsing FlareSolverr's raw HTML response directly with
