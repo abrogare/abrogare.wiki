@@ -3,7 +3,7 @@
 Full detail, including per-broker verification notes, lives in
 [`docs/BROKER_STATUS.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/BROKER_STATUS.md)
 in the repo (kept current there — this page summarizes the state as of
-2026-09-09, Round 6).
+2026-09-09, Round 8).
 
 | Broker | Search | Removal | Notes |
 |---|---|---|---|
