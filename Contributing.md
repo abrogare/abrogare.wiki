@@ -23,7 +23,7 @@ check is a privacy regression, not just a bug.
 
 ```bash
 npm install         # from repo root
-npm run lint         # ESLint, must be clean
+npm run lint         # Rslint, must be clean
 npm run typecheck    # tsc --noEmit, must be clean
 npm run build        # must succeed
 npm test             # all tests must pass
