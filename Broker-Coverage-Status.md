@@ -3,29 +3,30 @@
 Full detail, including per-broker verification notes, lives in
 [`docs/BROKER_STATUS.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/BROKER_STATUS.md)
 in the repo (kept current there — this page summarizes the state as of
-2026-09-10, through Round 13).
+2026-12-11, through Round 14).
 
 | Broker | Search | Removal | Notes |
 |---|---|---|---|
-| Advanced Background Checks | ✅ Working (FlareSolverr + cheerio) | ❌ reCAPTCHA on opt-out, fails closed | First broker with real, live-verified search |
-| Spokeo | ✅ Working (FlareSolverr + cheerio) | ❌ Requires a per-listing broker URL `PiiProfile` can't supply, AND (Round 13, 2026-09-10) the entire `spokeo.com` domain now returns a domain-wide AWS-ELB 403 via plain curl — worse than the Round 8 finding, where only `/optout` was blocked and search still worked | Held pending a different network/IP (issue #7) |
-| That's Them | ❌ Currently a flat CloudFront 403 (site-side, not our block) | ❌ Same | Turnstile-solver integration is built and live-verified against a real solver, but the live site currently blocks before the challenge is even served — re-check periodically |
-| BeenVerified | ❌ Redirects to a login page before any opt-out form | ❌ Same | Account-gated, not just anti-bot. Per the 2026-09-10 scope policy (issue #11, closed), this is **deprioritized by effort, not permanently excluded** — no broker is dropped for having an unusual shape |
-| CheckPeople | ✅ Reachable, no anti-bot block (corrected 2026-09-10, Round 11 — superseding the earlier "Cloudflare 403 IP-level" finding) | ❌ Free tier exposes no honest match/no-match signal short of a paid checkout; `search()` intentionally fails closed rather than guess | A real detector was implemented, then found unsound by testing against both a synthetic identity and a real common name (John Smith) — the `/results` page is structurally identical either way. Reverted to an honest fail-closed `[]`, documented in `docs/BROKER_STATUS.md` Round 11 |
-| InfoTracer | ❌ Interactive "are you human?" gate | ❌ Same | Fails closed |
-| Intelius | ❌ Login-gated SPA | ❌ Same | No anonymous opt-out path exists; won't create accounts — deprioritized (issue #11 policy), not excluded |
-| PublicDataUSA | ❌ Domain unreachable (DNS SERVFAIL) | — | Appears dead independent of network filtering |
-| Radaris | Manual only | Manual only | Requires out-of-band email confirmation (issue #9); too identity-flow-heavy to safely automate today |
-| USPhonebook | ✅ Working (Playwright + cheerio, live JS interaction) | ❌ Real reCAPTCHA on opt-out, fails closed | Third broker with real search. A self-hosted reCAPTCHA v2 solver is policy-approved (image/audio puzzle-solving) but no clean, free, Playwright-automatable option was found (issue #12, backlogged) |
-| Whitepages | ❌ Search route Cloudflare-blocked (IP-level, no CAPTCHA even reached) | ❌ Same | Homepage returns 200 but the actual search route is still blocked |
-| ClustrMaps | Not testable | Not testable | DNS-sinkholed to `0.0.0.0` on common ad/tracker-blocking network setups (UniFi/Pi-hole style filtering) |
+| Spokeo | ✅ Live direct search (Playwright + state/city URL routing, FlareSolverr fallback) | ❌ Manual email confirmation + listing URL (`optOutCapability: manual_email`) | Live-verified 2026-12-11 (30 candidates returned, `profileUrl` parsed for easy copy into opt-out form) |
+| Intelius | ✅ Live direct search (Playwright on `/people-search/{first}-{last}/{st}/`) | ❌ Login-gated PeopleConnect suppression SPA (`optOutCapability: manual_account`) | Live-verified 2026-12-11 (20 candidates returned, fixture-backed HTML parser); no anonymous opt-out path exists |
+| USPhonebook | ✅ Live direct search (direct Playwright URL routing `/{first}-{last}/{st}/{city}` with state-only fallback) | ❌ Real reCAPTCHA on opt-out (`optOutCapability: manual_captcha`) | Live-verified 2026-12-11 (10 candidates returned, `"Lives in:"` address parser fixed) |
+| Advanced Background Checks | 🟡 Needs local FlareSolverr (`FLARESOLVERR_URL`) | ❌ reCAPTCHA on opt-out (`optOutCapability: manual_captcha`) | Cloudflare 403 without FlareSolverr; throws `SearchBlockedError` → `requires_manual_verification` instead of silent `[]` |
+| That's Them | ❌ Manual only (Cloudflare/CloudFront 403, `blocked_manual`) | ❌ Same | Fails closed with 0 PII sent; Turnstile-solver helper remains wired for when challenge is served |
+| BeenVerified | ❌ Manual only (login/hCaptcha/Turnstile gate, `blocked_manual`) | ❌ Same | Account-gated; fails closed with 0 PII sent (deprioritized per issue #11, not excluded) |
+| CheckPeople | ❌ Manual only (free tier carries no match signal, `blocked_manual`) | ❌ Paywalled checkout funnel | Fails closed with 0 PII sent instead of false `no_match_found` |
+| InfoTracer | ❌ Manual only (anti-bot / affiliate redirect, `blocked_manual`) | ❌ Same | Fails closed with 0 PII sent |
+| PublicDataUSA | ❌ Manual only (DNS SERVFAIL, `blocked_manual`) | — | Domain unreachable independent of network filtering |
+| Radaris | ❌ Manual only (Cloudflare JS challenge + email confirmation, `blocked_manual`) | ❌ Manual only | Fails closed with 0 PII sent |
+| Whitepages | ❌ Manual only (Cloudflare 403 IP block, `blocked_manual`) | ❌ Same | Fails closed with 0 PII sent |
+| ClustrMaps | Not testable | Not testable | Serves registrar parking page / resets TLS |
 
 ## Summary
 
-- **3 of 12** brokers have real, working, live-verified search.
-- **0 of 12** brokers have completed a real removal submission (issue
-  #8) — every path either has no confirmed match to act on, or correctly
-  refuses at an active CAPTCHA/reCAPTCHA/account-gate/paywall step.
+- **3 of 11 registered brokers** support live direct search via headless Chromium without FlareSolverr (`spokeo`, `intelius`, `usphonebook`).
+- **1 broker** (`advancedbackgroundchecks`) supports live search when local `FLARESOLVERR_URL` is configured.
+- **7 brokers** honestly report `requires_manual_verification` with **0 PII sent** instead of returning silent `[]` / false `no_match_found`.
+- **0 of 11** brokers have completed a real automated removal submission (issue
+  #8) — every path either requires CAPTCHA, email confirmation, or account login.
 - **Scope policy (2026-09-10, issue #11, closed):** no broker is ever
   dropped permanently for having an unusual shape (account-gating,
   email-only confirmation, etc.) — those brokers are deprioritized by
