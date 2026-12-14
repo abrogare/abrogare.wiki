@@ -10,15 +10,7 @@ cd optoutos
 docker compose up -d --build
 ```
 
-Open **http://127.0.0.1:4173** in your browser. To serve directly on a
-NAS / LAN IP and any custom port, set `OPTOUTOS_PUBLISH_HOST=0.0.0.0`,
-`OPTOUTOS_WEB_PORT=<port>`, and `OPTOUTOS_ALLOWED_ORIGIN=http://<nas-ip>:<port>`
-(or `https://<fqdn>` behind a TLS reverse proxy). The container runs strictly
-as non-root `pwuser` and bundles matching Chromium and the SHA-256-verified
-Bitwarden Secrets Manager CLI (`bws`). See
-[`docs/DOCKER.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/DOCKER.md)
-for NAS/LAN setup, Bitwarden Secrets Manager mode, the optional internal-only
-`--profile flaresolverr` sidecar, and one-shot `schedule-run`.
+Open **https://127.0.0.1:4173** in your browser. Both encryption at rest (`AES-256-GCM` + `scrypt` or Bitwarden Secrets Manager) and encryption in transit (HTTPS with an auto-generated, persisted ECDSA P-256 self-signed cert in `/data/tls`, or bring-your-own Let's Encrypt / CA PEMs) are enabled by default. To serve directly on a NAS / LAN IP and any custom port, set `OPTOUTOS_PUBLISH_HOST=0.0.0.0`, `OPTOUTOS_WEB_PORT=<port>`, and `OPTOUTOS_ALLOWED_ORIGIN=https://<nas-ip>:<port>` (or `https://<fqdn>` with Let's Encrypt DNS-01 certs or behind a TLS reverse proxy). The container runs strictly as non-root `pwuser` and bundles matching Chromium and the SHA-256-verified Bitwarden Secrets Manager CLI (`bws`). See [`docs/DOCKER.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/DOCKER.md) for NAS/LAN setup, Let's Encrypt DNS-01 options, Bitwarden Secrets Manager mode, the optional internal-only `--profile flaresolverr` sidecar, and one-shot `schedule-run`.
 
 ## Option 2: Local Node.js build
 
@@ -46,7 +38,7 @@ npm run build
 cd apps/cli
 node dist/cli.js list-brokers
 
-# Or launch the local-only Web UI on http://127.0.0.1:4173
+# Or launch the local-only Web UI on https://127.0.0.1:4173
 npm run web
 ```
 

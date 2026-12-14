@@ -19,6 +19,10 @@ privacy-minimization gate is the single most safety-critical part of this
 project. A weakened confidence threshold or a bypassed search-before-optout
 check is a privacy regression, not just a bug.
 
+## Git workflow (GitHub Flow)
+
+Never commit or push directly to `main`. Create a short-lived `<type>/<short-slug>` branch from an up-to-date `main`, use Conventional Commits, open a Pull Request, and squash-merge only after all CI checks are green. Running `npm install` activates the tracked `.githooks/pre-push` guard automatically.
+
 ## Before opening a PR
 
 ```bash

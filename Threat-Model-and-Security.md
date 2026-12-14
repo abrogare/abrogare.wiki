@@ -74,6 +74,5 @@ anti-bot solving) is viable at all. See
 - Secrets (store passphrase, Bitwarden token) are read from environment
   variables only — never accepted as CLI flags, since flag values persist
   in shell history and are visible to other processes.
-- PII at rest is always encrypted (AES-256-GCM for the local file store;
-  delegated to Bitwarden Secrets Manager for the BWS-backed store).
+- Encryption by default: PII at rest is always encrypted (`AES-256-GCM` + `scrypt` for the local file store; Bitwarden Secrets Manager for BWS mode), and the local/container Web UI serves HTTPS (`TLSv1.2+`) by default with persisted ECDSA P-256 self-signed certificates or bring-your-own Let's Encrypt / CA PEMs.
 - No telemetry, no phone-home, no analytics anywhere in the reference build.

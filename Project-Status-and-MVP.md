@@ -19,7 +19,7 @@ meaningful fraction of target brokers, unattended, repeatably.
 | Email-based removal path | ✅ Shipped (2026-12-14, Round 15, issue #9) — local-first, zero-SMTP-credential workflow: verified compliance emails on 9/11 adapters, 25 privacy-law jurisdictions + California DROP, ≥60% match-gated deletion and follow-up letters (`mailto:` + Copy, never sending DOB/phone/street/ZIP/relatives), deterministic local Paste Broker Reply triage, encrypted `BrokerEmailRequest` lifecycle, and Review Modal Section 4 UI |
 | Scheduled/recurring runs | ✅ Built and live-verified — `schedule-run` CLI command, encrypted per-broker rollup, non-PII audit log |
 | **Local web GUI** | ✅ Shipped (issues #9, #13, #14, #15) — Hono 5 local Web UI (`127.0.0.1:4173`) with BWS and passphrase unlock, household and relationship CRUD, per-person broker dashboard with honest capability badges and email status pills, run control with mandatory search-only default, targeted `candidateId` takedown, Review & Request Transparency modal (including Section 4 Email Deletion Letter & Reply Triage), and non-PII audit log viewer |
-| Packaged install (not "clone + npm build") | ✅ Shipped as Docker / Rancher Desktop container (2026-12-14) — multi-stage `Dockerfile` (`mcr.microsoft.com/playwright:v1.66.0-noble`, non-root `pwuser`, SHA-256-verified `bws` v2.1.0), configurable `compose.yml` (`OPTOUTOS_PUBLISH_HOST` + `OPTOUTOS_WEB_PORT` + `OPTOUTOS_ALLOWED_ORIGIN`, plus optional `--profile flaresolverr` and `--profile cli` services), and `docs/DOCKER.md` (native desktop installer still deferred) |
+| Packaged install (not "clone + npm build") | ✅ Shipped as Docker / Rancher Desktop container (2026-12-14) — multi-stage `Dockerfile` (`mcr.microsoft.com/playwright:v1.66.0-noble`, non-root `pwuser`, SHA-256-verified `bws` v2.1.0), configurable `compose.yml` (`OPTOUTOS_PUBLISH_HOST` + `OPTOUTOS_WEB_PORT` + `OPTOUTOS_ALLOWED_ORIGIN`, plus optional `--profile flaresolverr` and `--profile cli` services), **HTTPS by default** (`OPTOUTOS_TLS=auto` persisted ECDSA P-256 self-signed certs in `/data/tls`, BYO Let's Encrypt / CA PEMs, or `OPTOUTOS_TLS=off` for loopback reverse-proxy termination), and `docs/DOCKER.md` (native desktop installer still deferred) |
 
 **Honest current status: working spike / pre-alpha with a hardened core and functional local Web UI.**
 
@@ -67,14 +67,16 @@ covers:
   negation-aware broker reply classification, encrypted
   `BrokerEmailRequest` lifecycle metadata, and zero SMTP/IMAP credentials.
 - CI/security hygiene — GitHub Actions CI (including live Docker image
-  build and container smoke test), Dependabot alerts and version
-  updates, CI repo-hygiene PII/secret leak test (`repo-hygiene.test.ts`,
+  build and default-HTTPS container smoke test), Dependabot alerts and
+  version updates, CI repo-hygiene PII/secret leak test (`repo-hygiene.test.ts`,
   including stateless `ghs_` token detection and `Dockerfile` Playwright
-  version lockstep check), and **425 passing tests** across `packages/core`
-  (324), `apps/cli` (40), and `apps/web` (61). The repository is currently
-  private on GitHub Free, so CodeQL (configured excluding captured-HTML
-  test fixtures) is gated on `private == false`, and GitHub branch
-  protection / secret scanning are inactive while private.
+  version lockstep check), and **433 passing tests** across `packages/core`
+  (324), `apps/cli` (40), and `apps/web` (69). The repository follows GitHub
+  Flow (short-lived branches, Conventional Commits, squash-only PRs, and a
+  client-side `.githooks/pre-push` guard blocking direct pushes to `main`).
+  The repository is currently private on GitHub Free, so CodeQL (configured
+  excluding captured-HTML test fixtures) is gated on `private == false`, and
+  GitHub branch protection / secret scanning are inactive while private.
 - **Linting runs on Rslint** (typescript-go native), not ESLint +
   `@typescript-eslint` — switched 2026-09-09/10 after TypeScript 7's new
   Go-based compiler broke `@typescript-eslint` compatibility outright.
