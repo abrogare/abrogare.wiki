@@ -19,7 +19,7 @@ meaningful fraction of target brokers, unattended, repeatably.
 | Email-based removal path | ✅ Shipped (2026-12-14, Round 15, issue #9) — local-first, zero-SMTP-credential workflow: verified compliance emails on 9/11 adapters, 25 privacy-law jurisdictions + California DROP, ≥60% match-gated deletion and follow-up letters (`mailto:` + Copy, never sending DOB/phone/street/ZIP/relatives), deterministic local Paste Broker Reply triage, encrypted `BrokerEmailRequest` lifecycle, and Review Modal Section 4 UI |
 | Scheduled/recurring runs | ✅ Built and live-verified — `schedule-run` CLI command, encrypted per-broker rollup, non-PII audit log |
 | **Local web GUI** | ✅ Shipped (issues #9, #13, #14, #15) — Hono 5 local Web UI (`127.0.0.1:4173`) with BWS and passphrase unlock, household and relationship CRUD, per-person broker dashboard with honest capability badges and email status pills, run control with mandatory search-only default, targeted `candidateId` takedown, Review & Request Transparency modal (including Section 4 Email Deletion Letter & Reply Triage), and non-PII audit log viewer |
-| Packaged install (not "clone + npm build") | ❌ Developer-only today |
+| Packaged install (not "clone + npm build") | ✅ Shipped as Docker / Rancher Desktop container (2026-12-14) — multi-stage `Dockerfile` (`mcr.microsoft.com/playwright:v1.66.0-noble`, non-root `pwuser`, SHA-256-verified `bws` v2.1.0), loopback-bound `compose.yml` with optional `--profile flaresolverr` and `--profile cli` (`schedule-run`) services, and `docs/DOCKER.md` (native desktop installer still deferred) |
 
 **Honest current status: working spike / pre-alpha with a hardened core and functional local Web UI.**
 
@@ -66,14 +66,15 @@ covers:
   `allowedProfileHosts` validation and strict PII withholding, local
   negation-aware broker reply classification, encrypted
   `BrokerEmailRequest` lifecycle metadata, and zero SMTP/IMAP credentials.
-- CI/security hygiene — GitHub Actions CI, Dependabot alerts and version
+- CI/security hygiene — GitHub Actions CI (including live Docker image
+  build and container smoke test), Dependabot alerts and version
   updates, CI repo-hygiene PII/secret leak test (`repo-hygiene.test.ts`,
-  including stateless `ghs_` token detection), and **419 passing tests**
-  across `packages/core` (323), `apps/cli` (40), and `apps/web` (56). The
-  repository is currently private on GitHub Free, so CodeQL (configured
-  excluding captured-HTML test fixtures) is gated on `private == false`,
-  and GitHub branch protection / secret scanning are inactive while
-  private.
+  including stateless `ghs_` token detection and `Dockerfile` Playwright
+  version lockstep check), and **425 passing tests** across `packages/core`
+  (324), `apps/cli` (40), and `apps/web` (61). The repository is currently
+  private on GitHub Free, so CodeQL (configured excluding captured-HTML
+  test fixtures) is gated on `private == false`, and GitHub branch
+  protection / secret scanning are inactive while private.
 - **Linting runs on Rslint** (typescript-go native), not ESLint +
   `@typescript-eslint` — switched 2026-09-09/10 after TypeScript 7's new
   Go-based compiler broke `@typescript-eslint` compatibility outright.
@@ -90,8 +91,9 @@ covers:
 3. **Self-hosted reCAPTCHA v2 solver** (issue #12) — backlogged; no clean,
    free, Playwright-automatable option found yet for ABC/USPhonebook's
    real reCAPTCHA gates.
-4. **Packaged install path** — move beyond "clone + npm build" for
-   non-developer self-hosters.
+4. **Prebuilt container registry images / native installer** — optional
+   GHCR image publishing or native wrapper beyond local
+   `docker compose up -d --build`.
 
 See [Broker Coverage Status](Broker-Coverage-Status) for the live,
 per-broker breakdown.

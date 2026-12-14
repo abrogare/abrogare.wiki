@@ -1,6 +1,27 @@
 # Getting Started
 
-## Prerequisites
+## Option 1: Docker / Rancher Desktop (recommended)
+
+No local Node.js or Playwright Chromium installation required:
+
+```bash
+git clone https://github.com/OptOutOS/optoutos.git
+cd optoutos
+docker compose up -d --build
+```
+
+Open **http://127.0.0.1:4173** in your browser. The container runs strictly
+as non-root `pwuser`, bundles matching Chromium and the SHA-256-verified
+Bitwarden Secrets Manager CLI (`bws`), and binds port `4173` strictly to
+host loopback (`127.0.0.1`) by default. See
+[`docs/DOCKER.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/DOCKER.md)
+for Bitwarden Secrets Manager mode, the optional internal-only
+`--profile flaresolverr` sidecar, one-shot `schedule-run`, and safe
+Synology/NAS remote access.
+
+## Option 2: Local Node.js build
+
+### Prerequisites
 
 - Node.js 22.12+ (required by Rslint native TypeScript configs and Hono v5 —
   see [Contributing](Contributing))
