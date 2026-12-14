@@ -10,14 +10,15 @@ cd optoutos
 docker compose up -d --build
 ```
 
-Open **http://127.0.0.1:4173** in your browser. The container runs strictly
-as non-root `pwuser`, bundles matching Chromium and the SHA-256-verified
-Bitwarden Secrets Manager CLI (`bws`), and binds port `4173` strictly to
-host loopback (`127.0.0.1`) by default. See
+Open **http://127.0.0.1:4173** in your browser. To serve directly on a
+NAS / LAN IP and any custom port, set `OPTOUTOS_PUBLISH_HOST=0.0.0.0`,
+`OPTOUTOS_WEB_PORT=<port>`, and `OPTOUTOS_ALLOWED_ORIGIN=http://<nas-ip>:<port>`
+(or `https://<fqdn>` behind a TLS reverse proxy). The container runs strictly
+as non-root `pwuser` and bundles matching Chromium and the SHA-256-verified
+Bitwarden Secrets Manager CLI (`bws`). See
 [`docs/DOCKER.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/DOCKER.md)
-for Bitwarden Secrets Manager mode, the optional internal-only
-`--profile flaresolverr` sidecar, one-shot `schedule-run`, and safe
-Synology/NAS remote access.
+for NAS/LAN setup, Bitwarden Secrets Manager mode, the optional internal-only
+`--profile flaresolverr` sidecar, and one-shot `schedule-run`.
 
 ## Option 2: Local Node.js build
 
