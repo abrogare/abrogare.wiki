@@ -74,5 +74,6 @@ anti-bot solving) is viable at all. See
 - Secrets (store passphrase, Bitwarden token) are read from environment
   variables only — never accepted as CLI flags, since flag values persist
   in shell history and are visible to other processes.
-- Encryption by default: PII at rest is always encrypted (`AES-256-GCM` + `scrypt` for the local file store; Bitwarden Secrets Manager for BWS mode), and the local/container Web UI serves HTTPS (`TLSv1.2+`) by default with persisted ECDSA P-256 self-signed certificates or bring-your-own Let's Encrypt / CA PEMs.
+- Encryption by default: PII at rest is always encrypted (`AES-256-GCM` + memory-hard `scrypt` `N=32768` for the local file store; Bitwarden Secrets Manager for BWS mode), and the local/container Web UI serves HTTPS (`TLSv1.2+`) by default with persisted ECDSA P-256 self-signed certificates or bring-your-own Let's Encrypt / CA PEMs.
+- Hardened session & container defaults: `HttpOnly; SameSite=Strict; Secure` session cookies, 15-minute inactivity auto-lock (`OPTOUTOS_SESSION_IDLE_MINUTES`), strict CSP/clickjacking/Origin guards, and CIS Docker Benchmark controls (`cap_drop: [ALL]`, `read_only: true`, `pids_limit`, `mem_limit`, `no-new-privileges:true`) — see [`docs/SECURITY_BENCHMARKS.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/SECURITY_BENCHMARKS.md).
 - No telemetry, no phone-home, no analytics anywhere in the reference build.
