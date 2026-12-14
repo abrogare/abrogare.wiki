@@ -1,6 +1,6 @@
 # Project Status & MVP
 
-**Last updated: 2026-12-11 (Round 14 — Full Web UI + Review & Request Transparency).** This page is
+**Last updated: 2026-12-14 (Round 15 — CI Leak-Check Guardrail + Match-Gated Email Deletion & Reply Triage).** This page is
 intentionally blunt — see also
 [`docs/ROADMAP.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/ROADMAP.md)
 in the repo, which this page summarizes.
@@ -13,12 +13,12 @@ meaningful fraction of target brokers, unattended, repeatably.
 
 | Requirement | Status |
 |---|---|
-| Real working search for 6+/12 brokers | ❌ 3/11 live direct search (`spokeo`, `intelius`, `usphonebook`) + 1 via local FlareSolverr (`advancedbackgroundchecks`) — remaining 7 honestly fail closed with `requires_manual_verification` (0 PII sent) |
-| At least one verified real removal submission | ❌ Zero — every path either has no confirmed match to gate on, or correctly refuses on CAPTCHA/account-gate (see issue #8) |
+| Real working search for 6+/12 brokers | ❌ 3/11 live direct search (`spokeo`, `intelius`, `usphonebook`) + 1 via local FlareSolverr (`advancedbackgroundchecks`) — remaining 7 honestly fail closed with `requires_manual_verification` (0 PII sent; `radaris.com` is no longer operating following a 2026-08-27 NJ court-ordered transfer) |
+| At least one verified real removal submission | ❌ Zero — automated web paths either require a live confirmed match or fail closed on CAPTCHA/account gates (issue #8), and the new email deletion workflow has been live-tested on synthetic data rather than a real confirmed removal |
 | Real-browser CAPTCHA/Turnstile solver | ✅ Built and live-verified (EzSolver-compatible), wired into one adapter as reference. Free self-hosted reCAPTCHA v2 image/audio solving is policy-approved but no clean Playwright-automatable option was found (issue #12, backlogged) |
-| Email-based removal path | ❌ Not started (last resort, issue #9) |
+| Email-based removal path | ✅ Shipped (2026-12-14, Round 15, issue #9) — local-first, zero-SMTP-credential workflow: verified compliance emails on 9/11 adapters, 25 privacy-law jurisdictions + California DROP, ≥60% match-gated deletion and follow-up letters (`mailto:` + Copy, never sending DOB/phone/street/ZIP/relatives), deterministic local Paste Broker Reply triage, encrypted `BrokerEmailRequest` lifecycle, and Review Modal Section 4 UI |
 | Scheduled/recurring runs | ✅ Built and live-verified — `schedule-run` CLI command, encrypted per-broker rollup, non-PII audit log |
-| **Local web GUI** | ✅ Shipped (issues #13, #14, #15) — BWS and passphrase unlock, household and relationship CRUD, per-person broker dashboard with honest capability badges, run control with mandatory search-only default, targeted `candidateId` takedown, Review & Request Transparency modal, and non-PII audit log viewer |
+| **Local web GUI** | ✅ Shipped (issues #9, #13, #14, #15) — Hono 5 local Web UI (`127.0.0.1:4173`) with BWS and passphrase unlock, household and relationship CRUD, per-person broker dashboard with honest capability badges and email status pills, run control with mandatory search-only default, targeted `candidateId` takedown, Review & Request Transparency modal (including Section 4 Email Deletion Letter & Reply Triage), and non-PII audit log viewer |
 | Packaged install (not "clone + npm build") | ❌ Developer-only today |
 
 **Honest current status: working spike / pre-alpha with a hardened core and functional local Web UI.**
@@ -59,29 +59,39 @@ covers:
 - **Opt-in, off-by-default paywall-bypass policy** — a real, separate
   category from anti-bot (a payment paywall is the broker's product, not
   an indiscriminate bot filter); mechanism exists, no adapter uses it yet.
-- CI/security hygiene — Dependabot, secret scanning, CodeQL config
-  excluding captured-HTML test fixtures, branch protection, **290 passing
-  tests** across `packages/core` (204), `apps/cli` (40), and `apps/web`
-  (46).
+- **Match-gated email deletion & reply triage (`packages/core/src/email/`)**
+  — 25 verified privacy-law jurisdictions + California DROP, ≥60%
+  match-gated initial and follow-up letters (`refuse_id`,
+  `overdue_reminder`, `final_notice`) with fail-closed
+  `allowedProfileHosts` validation and strict PII withholding, local
+  negation-aware broker reply classification, encrypted
+  `BrokerEmailRequest` lifecycle metadata, and zero SMTP/IMAP credentials.
+- CI/security hygiene — GitHub Actions CI, Dependabot alerts and version
+  updates, CI repo-hygiene PII/secret leak test (`repo-hygiene.test.ts`,
+  including stateless `ghs_` token detection), and **419 passing tests**
+  across `packages/core` (323), `apps/cli` (40), and `apps/web` (56). The
+  repository is currently private on GitHub Free, so CodeQL (configured
+  excluding captured-HTML test fixtures) is gated on `private == false`,
+  and GitHub branch protection / secret scanning are inactive while
+  private.
 - **Linting runs on Rslint** (typescript-go native), not ESLint +
   `@typescript-eslint` — switched 2026-09-09/10 after TypeScript 7's new
   Go-based compiler broke `@typescript-eslint` compatibility outright.
 
-## Immediate priorities (in order, revised 2026-12-11)
+## Immediate priorities (in order, revised 2026-12-14)
 
 1. **A first real, verified removal submission** (issue #8) — zero have
    happened across the project's life; still the single most important
-   unmet milestone.
+   unmet milestone (now testable via either automated web paths or the new
+   email deletion workflow).
 2. **Expand live-searchable broker coverage** beyond the 3 direct-Playwright
    brokers (`spokeo`, `intelius`, `usphonebook`) and 1 FlareSolverr broker
    (`advancedbackgroundchecks`).
-3. **Email-based removal path** (issue #9) — last-resort fallback only,
-   for brokers with no technical bypass at all (IP bans, or
-   account-gating like BeenVerified, where creating third-party accounts
-   is out of scope).
-4. **Self-hosted reCAPTCHA v2 solver** (issue #12) — backlogged; no clean,
+3. **Self-hosted reCAPTCHA v2 solver** (issue #12) — backlogged; no clean,
    free, Playwright-automatable option found yet for ABC/USPhonebook's
    real reCAPTCHA gates.
+4. **Packaged install path** — move beyond "clone + npm build" for
+   non-developer self-hosters.
 
 See [Broker Coverage Status](Broker-Coverage-Status) for the live,
 per-broker breakdown.

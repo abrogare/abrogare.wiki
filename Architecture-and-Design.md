@@ -8,10 +8,12 @@ in the repo — this page is a summary; the repo file is authoritative.
 
 ```
 packages/core     — broker registry, removal engine, PII-source abstraction,
-                     multi-person household store, Playwright/FlareSolverr
-                     adapters (shared by every surface)
+                     multi-person encrypted household store, email deletion
+                     and reply-triage engine, Playwright/FlareSolverr
+                     adapters, and CI repo-hygiene leak scanner (shared by
+                     every surface)
 apps/cli          — local-first CLI client (built, working)
-apps/desktop      — (planned) GUI for non-technical self-hosters
+apps/web          — local-only Hono 5 Web UI (127.0.0.1:4173, built, working)
 apps/cloud        — (scaffolded, de-scoped) Terraform + Lambda, see below
 ```
 

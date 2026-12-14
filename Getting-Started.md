@@ -2,8 +2,8 @@
 
 ## Prerequisites
 
-- Node.js 22.6+ (Rslint, the project's linter, needs native TypeScript
-  config-file support — see [Contributing](Contributing))
+- Node.js 22.12+ (required by Rslint native TypeScript configs and Hono v5 —
+  see [Contributing](Contributing))
 - npm
 - Git
 
@@ -13,40 +13,45 @@
 git clone https://github.com/OptOutOS/optoutos.git
 cd optoutos
 npm install
-npm run build --workspace=@optoutos/core
-npm run build --workspace=@optoutos/cli
+npx playwright install chromium
+npm run build
 ```
 
-## Verify it works
+## Verify it works (CLI or local Web UI)
 
 ```bash
+# CLI smoke check
 cd apps/cli
 node dist/cli.js list-brokers
+
+# Or launch the local-only Web UI on http://127.0.0.1:4173
+npm run web
 ```
 
-You should see a list of broker ids (e.g. `advancedbackgroundchecks`,
-`spokeo`, `whitepages`, ...). If this works, you're ready to try a real
-search — see [Running a Test Search](Running-a-Test-Search).
+You should see the registered broker ids (e.g. `spokeo`, `intelius`,
+`usphonebook`, `advancedbackgroundchecks`, `whitepages`, ...). If this
+works, you're ready to try a real search — see
+[Running a Test Search](Running-a-Test-Search).
 
 ## A note on realistic expectations
 
-**Three brokers** (`advancedbackgroundchecks`, `spokeo`, `usphonebook`) have
-a real, working search implementation as of 2026-09-09. Every other broker
-id will currently return `requires_manual_verification` — this is honest,
-not broken. See [Broker Coverage Status](Broker-Coverage-Status) for the
-live-verified state of all 12 target brokers, and
+**Three brokers** (`spokeo`, `intelius`, `usphonebook`) support live direct
+search via Playwright, and a fourth (`advancedbackgroundchecks`) works with
+local FlareSolverr. Every other broker id currently returns
+`requires_manual_verification` with zero PII sent — this is honest, not
+broken. Nine brokers have verified compliance emails for drafting
+match-gated deletion letters and triaging broker replies inside the Web UI
+Review modal. See [Broker Coverage Status](Broker-Coverage-Status) for the
+live-verified state of all brokers, and
 [Project Status & MVP](Project-Status-and-MVP) for what's actually done vs.
-still needed. No broker has a working *removal* submission yet — every
-opt-out path either has no confirmed match to act on, or correctly refuses
-at an active CAPTCHA/reCAPTCHA/account-gate step.
+still needed.
 
-## FlareSolverr (needed for two of the three working brokers)
+## FlareSolverr (needed for `advancedbackgroundchecks`, optional fallback for `spokeo`)
 
-`advancedbackgroundchecks` and `spokeo` sit behind a passive Cloudflare JS
-challenge. OptOutOS never attempts to bypass CAPTCHAs itself, but this
-particular challenge doesn't require human interaction — it's cleared via a
-self-hosted [FlareSolverr](https://github.com/FlareSolverr/FlareSolverr)
-instance:
+`advancedbackgroundchecks` sits behind a passive Cloudflare JS challenge
+(and `spokeo` can fall back to FlareSolverr if direct Playwright is
+challenged). OptOutOS clears passive JS challenges via a self-hosted
+[FlareSolverr](https://github.com/FlareSolverr/FlareSolverr) instance:
 
 ```bash
 git clone https://github.com/FlareSolverr/FlareSolverr.git

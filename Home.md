@@ -33,9 +33,9 @@ your locally-stored full profile *on your own device*, and only submit a
 removal request once a match is confirmed with real confidence. The broker
 never receives more of your PII than the search step strictly required.
 
-## Current honest status (2026-09-10, Round 13 / Web GUI slice 1-3)
+## Current honest status (2026-12-14, Round 15 — Email Deletion Workflow + CI Leak Guardrail)
 
-🚧 **Working spike / pre-alpha with a hardened core** — not yet an MVP. See
+🚧 **Working spike / pre-alpha with a hardened core and functional local Web UI** — not yet an MVP. See
 [Project Status & MVP](Project-Status-and-MVP) for exactly what that means
 and what's missing.
 
