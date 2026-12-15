@@ -88,8 +88,8 @@ covers:
   STIG header smoke test), Dependabot alerts and version updates with a 7-day
   supply-chain cooldown across npm, Docker, and GitHub Actions, explicit
   16-byte AES-256-GCM `authTagLength` hardening, CI repo-hygiene PII/secret
-  leak test (`repo-hygiene.test.ts`), and **569 passing tests** across
-  `packages/core` (442), `apps/cli` (41), and `apps/web` (86).
+  leak test (`repo-hygiene.test.ts`), and **571 passing tests** across
+  `packages/core` (442), `apps/cli` (41), and `apps/web` (88).
   The repository follows GitHub Flow (short-lived branches, Conventional
   Commits, squash-only PRs, and a client-side `.githooks/pre-push` guard
   blocking direct pushes to `main`). The repository is currently private on
