@@ -18,7 +18,7 @@ vulnerability") on the repo. Do not open a public issue for security reports.
 | Curious/malicious local user on a shared machine | PII sourced from a password manager at runtime by default, not left in plaintext files; evidence logs exclude raw PII |
 | Cloud provider, in opt-in self-hosted cloud mode | Per-deployment KMS key, envelope encryption, no shared cross-tenant infrastructure |
 | Network attacker (MITM) | HTTPS/TLS only; adapters reject non-TLS endpoints |
-| Malicious/compromised npm dependency | Minimal dependency surface, Dependabot + CodeQL scanning, dependency review in CI |
+| Malicious/compromised npm dependency or CI action | Minimal dependency surface (including zero-dependency `node:net`/`node:tls` SMTP/IMAPS transports), 40-char SHA-pinned GitHub Actions (test-enforced), Dependabot with 7-day cooldown, Semgrep OSS, Gitleaks, Trivy v0.77.0 container scan, and CodeQL (when public) |
 | Project maintainers themselves | Public source, no telemetry (nothing to exfiltrate silently), review requirement on core engine changes |
 
 ## What this tool explicitly does NOT try to solve
@@ -74,6 +74,6 @@ anti-bot solving) is viable at all. See
 - Secrets (store passphrase, Bitwarden token) are read from environment
   variables only — never accepted as CLI flags, since flag values persist
   in shell history and are visible to other processes.
-- Encryption by default: PII at rest is always encrypted (`AES-256-GCM` + memory-hard `scrypt` `N=32768` for the local file store; Bitwarden Secrets Manager for BWS mode), and the local/container Web UI serves HTTPS (`TLSv1.2+`) by default with persisted ECDSA P-256 self-signed certificates or bring-your-own Let's Encrypt / CA PEMs.
+- Encryption by default: PII at rest is always encrypted (`AES-256-GCM` with explicit 16-byte `authTagLength` + memory-hard `scrypt` `N=32768` for the local file store; Bitwarden Secrets Manager for BWS mode), and optional SMTP/IMAPS App Passwords live strictly inside the encrypted vault and are masked out of every API response. The local/container Web UI serves HTTPS (`TLSv1.2+`) by default with persisted ECDSA P-256 self-signed certificates or bring-your-own Let's Encrypt / CA PEMs; optional SMTP (`465` TLS / `587` mandatory `STARTTLS`) and read-only IMAPS (`993`, `EXAMINE` + `BODY.PEEK`) fail closed on cleartext downgrade.
 - Hardened session & container defaults: `HttpOnly; SameSite=Strict; Secure` session cookies, 15-minute inactivity auto-lock (`OPTOUTOS_SESSION_IDLE_MINUTES`), strict CSP/clickjacking/Origin guards, and CIS Docker Benchmark controls (`cap_drop: [ALL]`, `read_only: true`, `pids_limit`, `mem_limit`, `no-new-privileges:true`) — see [`docs/SECURITY_BENCHMARKS.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/SECURITY_BENCHMARKS.md).
 - No telemetry, no phone-home, no analytics anywhere in the reference build.

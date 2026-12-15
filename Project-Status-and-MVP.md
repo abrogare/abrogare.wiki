@@ -1,6 +1,6 @@
 # Project Status & MVP
 
-**Last updated: 2026-12-14 (Round 19 — Security & Concurrency Hardening, CLI/Web Parity, and Round 18 Live Search Expansion to 6/12 Brokers).** This page is
+**Last updated: 2026-12-15 (PRs #62–#64 — SAST/Gitleaks/Trivy v0.77.0 CI Hardening, Optional Automated TLS SMTP/IMAPS Email Transport, and Solver-Backed Turnstile/Cloudflare Search for InfoTracer & BeenVerified).** This page is
 intentionally blunt — see also
 [`docs/ROADMAP.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/ROADMAP.md)
 in the repo, which this page summarizes.
@@ -15,8 +15,8 @@ meaningful fraction of target brokers, unattended, repeatably.
 |---|---|
 | Real working search for 6+/12 brokers | ✅ **6/12 live-searchable** — 5 direct headless Chromium (`beenverified` 38-state `/people/`, `intelius`, `spokeo`, `thatsthem` with Turnstile solver fallback, and `usphonebook`) + 1 via local FlareSolverr (`advancedbackgroundchecks`); remaining 6 honestly fail closed with `requires_manual_verification` (0 PII sent; `clustrmaps` DNS-sinkholed to `127.0.0.1`, `radaris` transferred 2026-08-27) |
 | At least one verified real removal submission | ❌ Zero — automated web paths either require a live confirmed match or fail closed on CAPTCHA/account gates (issue #8), and the new email deletion workflow has been live-tested on synthetic data rather than a real confirmed removal |
-| Real-browser CAPTCHA/Turnstile solver | ✅ Built and live-verified (EzSolver-compatible), wired into That'sThem with hostname-only error redaction. Free self-hosted reCAPTCHA v2 image/audio solving is policy-approved but no clean Playwright-automatable option was found (issue #12, backlogged) |
-| Email-based removal path | ✅ Shipped (2026-12-14, Round 15, issue #9) — local-first, zero-SMTP-credential workflow: verified compliance emails on 9/12 adapters (including `privacyrequest@whitepages.com`), 25 privacy-law jurisdictions + California DROP, ≥60% match-gated deletion and follow-up letters (`mailto:` + Copy, never sending DOB/phone/street/ZIP/relatives), deterministic local Paste Broker Reply triage, encrypted `BrokerEmailRequest` lifecycle, and Review Modal Section 4 UI |
+| Real-browser CAPTCHA/Turnstile solver | ✅ Built and live-verified (EzSolver-compatible), with `data-callback` invocation (e.g., InfoTracer's `onRmdTurnstileOk`) and enclosing-form token injection; wired into That'sThem, InfoTracer, and BeenVerified's 13-state `/svc/optout/search/` path with hostname-only error redaction. Free self-hosted reCAPTCHA v2 image/audio solving is policy-approved, though no clean Playwright-automatable option was found (issue #12, backlogged) |
+| Email-based removal path | ✅ Shipped (issue #9, PR #63) — zero-credential `mailto:` / Copy default **plus** optional zero-dependency TLS-enforced SMTP (`465` TLS / `587` mandatory `STARTTLS`) and read-only IMAPS (`993`, `EXAMINE` + `BODY.PEEK`) transport with Purelymail, Migadu, Fastmail, and Custom presets, per-broker alias routing (`symbolic_subaddress`, `plus_subaddress`, `domain_prefix`), rolling 24h send caps, reply deduplication (`lastReplyMessageId`), vault-only masked App Passwords, verified compliance emails on 9/12 adapters, 25 privacy-law jurisdictions + California DROP, ≥60% match-gated deletion and follow-up letters, deterministic local reply triage, encrypted `BrokerEmailRequest` lifecycle, and Settings + Review Modal Section 4 UI |
 | Scheduled/recurring runs | ✅ Built and live-verified — `schedule-run` CLI command with vault settings, `dismissedCandidates`, reload-merge concurrency safety, shared stealth browser, and non-PII JSONL audit log |
 | **Local web GUI** | ✅ Shipped (issues #9, #13, #14, #15, PRs #51–#61) — Hono 5 local/LAN Web UI (`4173`) with default HTTPS (`OPTOUTOS_TLS=auto`), `HttpOnly; SameSite=Strict; Secure` session cookies, configurable inactivity auto-lock (which cancels active runs), strict CSP/clickjacking/Origin guards, BWS and passphrase unlock with exponential brute-force backoff and fail-closed LAN BWS unlock guard (`OPTOUTOS_WEB_UNLOCK_SECRET`), authenticated `/api/system/status` probes, encrypted **Settings** modal, household/relationship CRUD with offline USPS Pub 28 + opt-in US Census address verification and per-person authorized-agent capacity roles, per-person broker dashboard, minimum-evidence-gated match scoring + tie warnings, targeted `candidateId` takedown, persistent encrypted **"Not me"** suppression + cross-broker doppelgänger scoring, Review & Request Transparency modal, and PII-free audit log viewer |
 | Packaged install (not "clone + npm build") | ✅ Shipped as CIS-hardened Docker / Rancher Desktop container (2026-12-14) — multi-stage `Dockerfile` (`mcr.microsoft.com/playwright:v1.66.0-noble`, non-root `pwuser`, SHA-256-verified `bws` v2.1.0), CIS-hardened `compose.yml` (`cap_drop: [ALL]`, `read_only: true` + `noexec,nosuid` `/tmp` tmpfs, `pids_limit: 512`, `mem_limit: 2g`, `no-new-privileges:true`, optional `--profile flaresolverr`, `--profile byparr`, and `--profile cli`), **HTTPS by default** (`OPTOUTOS_TLS=auto`), and `docs/DOCKER.md` + `docs/SECURITY_BENCHMARKS.md` (native desktop installer still deferred) |
@@ -59,18 +59,27 @@ covers:
 - **Opt-in, off-by-default paywall-bypass policy** — a real, separate
   category from anti-bot (a payment paywall is the broker's product, not
   an indiscriminate bot filter); mechanism exists, no adapter uses it yet.
-- **Match-gated email deletion & reply triage (`packages/core/src/email/`)**
+- **Match-gated email deletion, reply triage, and optional TLS SMTP/IMAPS transport (`packages/core/src/email/`)**
   — 25 verified privacy-law jurisdictions + California DROP, ≥60%
   match-gated initial and follow-up letters (`refuse_id`,
   `overdue_reminder`, `final_notice`) with fail-closed
   `allowedProfileHosts` validation and strict PII withholding, local
   negation-aware broker reply classification, encrypted
-  `BrokerEmailRequest` lifecycle metadata, and zero SMTP/IMAP credentials.
-- CI/security hygiene — GitHub Actions CI (including live CIS-hardened Docker
-  image build with `--cap-drop=ALL --read-only` Playwright + default-HTTPS +
-  DISA STIG header smoke test), Dependabot alerts and version updates, CI
-  repo-hygiene PII/secret leak test (`repo-hygiene.test.ts`), and **516 passing
-  tests** across `packages/core` (393), `apps/cli` (41), and `apps/web` (82).
+  `BrokerEmailRequest` lifecycle metadata, zero-credential `mailto:` / Copy
+  default, and optional zero-dependency `node:net`/`node:tls` SMTP + read-only
+  IMAPS transport with per-broker aliases, 24h send caps, and vault-only App
+  Passwords.
+- CI/security hygiene — GitHub Actions CI with full 40-char SHA action
+  pinning (enforced by test), dedicated `Security` job (`npm audit`, Gitleaks
+  v8.30.1 with scoped `.gitleaks.toml`, Semgrep OSS), Trivy v0.77.0 container
+  scanning (blocking on fixed HIGH/CRITICAL app-library CVEs, with
+  `npm`/`corepack` stripped from the runtime image), live CIS-hardened Docker
+  image build (`--cap-drop=ALL --read-only` Playwright + default-HTTPS + DISA
+  STIG header smoke test), Dependabot alerts and version updates with a 7-day
+  supply-chain cooldown across npm, Docker, and GitHub Actions, explicit
+  16-byte AES-256-GCM `authTagLength` hardening, CI repo-hygiene PII/secret
+  leak test (`repo-hygiene.test.ts`), and **556 passing tests** across
+  `packages/core` (431), `apps/cli` (41), and `apps/web` (84).
   The repository follows GitHub Flow (short-lived branches, Conventional
   Commits, squash-only PRs, and a client-side `.githooks/pre-push` guard
   blocking direct pushes to `main`). The repository is currently private on
@@ -81,22 +90,23 @@ covers:
   `@typescript-eslint` — switched 2026-09-09/10 after TypeScript 7's new
   Go-based compiler broke `@typescript-eslint` compatibility outright.
 
-## Immediate priorities (in order, revised 2026-12-14)
+## Immediate priorities (in order, revised 2026-12-15)
 
 1. **A first real, verified removal submission** (issue #8) — zero have
    happened across the project's life; still the single most important
-   unmet milestone (now testable via either automated web paths or the new
-   email deletion workflow).
-2. **Turnstile-backed search expansion** — InfoTracer `/removeMyData/` and
-   BeenVerified 50-state `/svc/optout/search/optouts` once local Turnstile
-   solver is active, building on the 6/12 live-searchable brokers already
-   shipped.
-3. **Self-hosted reCAPTCHA v2 solver** (issue #12) — backlogged; no clean,
+   unmet milestone (now testable end to end via the automated Purelymail /
+   Migadu SMTP + IMAPS email workflow or automated web paths).
+2. **Broker request throttling and cooldowns** — per-broker pacing, jitter,
+   and automatic cooldowns after `WAF_RATE_LIMITED` / HTTP 429 / `"Too many
+   requests"` responses (observed live on InfoTracer and That'sThem,
+   especially across multi-person households and shared-owner broker pairs).
+3. **Live post-submit DOM capture for InfoTracer and BeenVerified's 13-state
+   portal** — both solver-backed search paths are wired and fail closed on
+   unrecognized HTML (`UNVERIFIED_RESULT_DOM`), awaiting first live capture
+   with a local Turnstile/FlareSolverr daemon on a non-rate-limited IP.
+4. **Self-hosted reCAPTCHA v2 solver** (issue #12) — backlogged; no clean,
    free, Playwright-automatable option found yet for ABC/USPhonebook's
    real reCAPTCHA gates.
-4. **Automated SMTP/IMAP email transport** (issue #9 remaining scope) —
-   optional per-broker alias routing (Purelymail or Migadu) on top of the
-   existing match-gated drafting and reply-triage engine.
 
 See [Broker Coverage Status](Broker-Coverage-Status) for the live,
 per-broker breakdown.
