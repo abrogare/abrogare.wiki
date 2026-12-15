@@ -33,7 +33,7 @@ your locally-stored full profile *on your own device*, and only submit a
 removal request once a match is confirmed with real confidence. The broker
 never receives more of your PII than the search step strictly required.
 
-## Current honest status (2026-12-14, Round 17 — Confidence Scoring, Settings UI, Address Validation, and Authorized-Agent Roles)
+## Current honest status (2026-12-14, Round 19 — Security & Concurrency Hardening, CLI/Web Parity, and 6/12 Live-Searchable Brokers)
 
 🚧 **Working spike / pre-alpha with a hardened core and functional local Web UI** — not yet an MVP. See
 [Project Status & MVP](Project-Status-and-MVP) for exactly what that means
