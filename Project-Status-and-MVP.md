@@ -1,6 +1,6 @@
 # Project Status & MVP
 
-**Last updated: 2026-12-15 (PRs #62–#64 — SAST/Gitleaks/Trivy v0.77.0 CI Hardening, Optional Automated TLS SMTP/IMAPS Email Transport, and Solver-Backed Turnstile/Cloudflare Search for InfoTracer & BeenVerified).** This page is
+**Last updated: 2026-12-15 (PRs #62–#65 — SAST/Gitleaks/Trivy v0.77.0 CI Hardening, Optional Automated TLS SMTP/IMAPS Email Transport, Solver-Backed Turnstile/Cloudflare Search, and Per-Broker/Family Request Throttling & Rate-Limit Cooldowns).** This page is
 intentionally blunt — see also
 [`docs/ROADMAP.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/ROADMAP.md)
 in the repo, which this page summarizes.
@@ -69,6 +69,16 @@ covers:
   default, and optional zero-dependency `node:net`/`node:tls` SMTP + read-only
   IMAPS transport with per-broker aliases, 24h send caps, and vault-only App
   Passwords.
+- **Per-broker & shared-owner-family request throttling and rate-limit cooldowns (`packages/core/src/brokers/throttler.ts`, PR #65)**
+  — paces consecutive requests to the same broker or shared-WAF family
+  (`spokeo` + `thatsthem`; `usphonebook` + `advancedbackgroundchecks`) with a
+  configurable jittered gap (default `10 s` + `0–8 s` random jitter),
+  interleaves same-family adapters in household/scheduled runs, and trips an
+  automatic exponential cooldown (`30 m → 60 m → 120 m` cap) on HTTP `429` /
+  `WAF_RATE_LIMITED` so retries fail closed with `RATE_LIMIT_COOLDOWN`
+  (`transport: "none"`, zero PII sent). Configurable via encrypted vault
+  Settings, env vars (`OPTOUTOS_BROKER_*`), and the Web UI Settings modal
+  (with active non-PII cooldown visibility and `POST /api/system/cooldowns/reset`).
 - CI/security hygiene — GitHub Actions CI with full 40-char SHA action
   pinning (enforced by test), dedicated `Security` job (`npm audit`, Gitleaks
   v8.30.1 with scoped `.gitleaks.toml`, Semgrep OSS), Trivy v0.77.0 container
@@ -78,8 +88,8 @@ covers:
   STIG header smoke test), Dependabot alerts and version updates with a 7-day
   supply-chain cooldown across npm, Docker, and GitHub Actions, explicit
   16-byte AES-256-GCM `authTagLength` hardening, CI repo-hygiene PII/secret
-  leak test (`repo-hygiene.test.ts`), and **556 passing tests** across
-  `packages/core` (431), `apps/cli` (41), and `apps/web` (84).
+  leak test (`repo-hygiene.test.ts`), and **569 passing tests** across
+  `packages/core` (442), `apps/cli` (41), and `apps/web` (86).
   The repository follows GitHub Flow (short-lived branches, Conventional
   Commits, squash-only PRs, and a client-side `.githooks/pre-push` guard
   blocking direct pushes to `main`). The repository is currently private on
