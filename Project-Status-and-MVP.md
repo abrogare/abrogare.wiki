@@ -1,6 +1,6 @@
 # Project Status & MVP
 
-**Last updated: 2026-12-14 (Round 16 — Persistent "Not Me" Dismissals + CIS Docker / DISA ASD STIG Hardening).** This page is
+**Last updated: 2026-12-14 (Round 17 — Confidence Scoring Fix, Encrypted Settings UI + Tooltips, Address Validation, and Authorized-Agent Roles).** This page is
 intentionally blunt — see also
 [`docs/ROADMAP.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/ROADMAP.md)
 in the repo, which this page summarizes.
@@ -18,7 +18,7 @@ meaningful fraction of target brokers, unattended, repeatably.
 | Real-browser CAPTCHA/Turnstile solver | ✅ Built and live-verified (EzSolver-compatible), wired into one adapter as reference. Free self-hosted reCAPTCHA v2 image/audio solving is policy-approved but no clean Playwright-automatable option was found (issue #12, backlogged) |
 | Email-based removal path | ✅ Shipped (2026-12-14, Round 15, issue #9) — local-first, zero-SMTP-credential workflow: verified compliance emails on 9/11 adapters, 25 privacy-law jurisdictions + California DROP, ≥60% match-gated deletion and follow-up letters (`mailto:` + Copy, never sending DOB/phone/street/ZIP/relatives), deterministic local Paste Broker Reply triage, encrypted `BrokerEmailRequest` lifecycle, and Review Modal Section 4 UI |
 | Scheduled/recurring runs | ✅ Built and live-verified — `schedule-run` CLI command, encrypted per-broker rollup, non-PII audit log |
-| **Local web GUI** | ✅ Shipped (issues #9, #13, #14, #15, PRs #51–#53) — Hono 5 local/LAN Web UI (`4173`) with default HTTPS (`OPTOUTOS_TLS=auto`), `HttpOnly; SameSite=Strict; Secure` session cookies, 15-minute inactivity auto-lock, strict CSP/clickjacking/Origin guards, BWS and passphrase unlock, household and relationship CRUD, per-person broker dashboard, targeted `candidateId` takedown, persistent encrypted **"Not me"** suppression + cross-broker doppelgänger scoring, Review & Request Transparency modal, and PII-free audit log viewer |
+| **Local web GUI** | ✅ Shipped (issues #9, #13, #14, #15, PRs #51–#57) — Hono 5 local/LAN Web UI (`4173`) with default HTTPS (`OPTOUTOS_TLS=auto`), `HttpOnly; SameSite=Strict; Secure` session cookies, configurable inactivity auto-lock, strict CSP/clickjacking/Origin guards, BWS and passphrase unlock, encrypted **Settings** modal (solvers, timeout, paywall bypass, session timeout) with live **Test** buttons and CSP-safe `?` tooltips, household/relationship CRUD with offline USPS Pub 28 + opt-in US Census address verification and per-person authorized-agent capacity roles, per-person broker dashboard, minimum-evidence-gated match scoring + tie warnings, targeted `candidateId` takedown, persistent encrypted **"Not me"** suppression + cross-broker doppelgänger scoring, Review & Request Transparency modal, and PII-free audit log viewer |
 | Packaged install (not "clone + npm build") | ✅ Shipped as CIS-hardened Docker / Rancher Desktop container (2026-12-14) — multi-stage `Dockerfile` (`mcr.microsoft.com/playwright:v1.66.0-noble`, non-root `pwuser`, SHA-256-verified `bws` v2.1.0), CIS-hardened `compose.yml` (`cap_drop: [ALL]`, `read_only: true` + `noexec,nosuid` `/tmp` tmpfs, `pids_limit: 512`, `mem_limit: 2g`, `no-new-privileges:true`, optional `--profile flaresolverr`, `--profile byparr`, and `--profile cli`), **HTTPS by default** (`OPTOUTOS_TLS=auto`), and `docs/DOCKER.md` + `docs/SECURITY_BENCHMARKS.md` (native desktop installer still deferred) |
 
 **Honest current status: working spike / pre-alpha with a hardened core and functional local Web UI.**
@@ -69,8 +69,8 @@ covers:
 - CI/security hygiene — GitHub Actions CI (including live CIS-hardened Docker
   image build with `--cap-drop=ALL --read-only` Playwright + default-HTTPS +
   DISA STIG header smoke test), Dependabot alerts and version updates, CI
-  repo-hygiene PII/secret leak test (`repo-hygiene.test.ts`), and **446 passing
-  tests** across `packages/core` (332), `apps/cli` (40), and `apps/web` (74).
+  repo-hygiene PII/secret leak test (`repo-hygiene.test.ts`), and **467 passing
+  tests** across `packages/core` (349), `apps/cli` (40), and `apps/web` (78).
   The repository follows GitHub Flow (short-lived branches, Conventional
   Commits, squash-only PRs, and a client-side `.githooks/pre-push` guard
   blocking direct pushes to `main`). The repository is currently private on
