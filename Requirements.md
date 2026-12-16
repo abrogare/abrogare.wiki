@@ -18,13 +18,19 @@ in the repo — this page is a summary.
 - Support form (bypassing anti-bot where possible) > API > email removal
   methods, in that priority order — email is now the last resort.
 
-## Should-have (not yet built)
+## Should-have (status updated 2026-12-15)
 
-- CAPTCHA/Turnstile solver integration (real-browser-based) — now the
-  higher-leverage near-term unlock per the revised anti-bot policy.
-- Email-based removal path — demoted to last-resort fallback.
-- Scheduled/recurring re-runs.
-- Packaged distribution (not just "clone and build").
+- **CAPTCHA/Turnstile solver integration (real-browser-based)** — ✅ shipped
+  and wired into adapters that require Turnstile solving; flat upstream IP/ASN
+  blocks still fail closed.
+- **Email-based removal path** — ✅ shipped (manual zero-credential `mailto:`
+  / Copy workflow plus optional TLS-enforced SMTP/IMAPS transport and local
+  reply classification).
+- **Scheduled/recurring re-runs** — ✅ shipped (`schedule-run` CLI, per-broker
+  cadence tracking, and non-PII `.runs.jsonl` audit log).
+- **Packaged distribution** — ✅ CIS-hardened Docker image and Compose stack
+  shipped (`Dockerfile`, `compose.yml`, and `docs/DOCKER.md`); npm publish and
+  standalone binaries remain deferred.
 
 ## Non-functional requirements
 
@@ -33,7 +39,9 @@ in the repo — this page is a summary.
 - Secrets never accepted as CLI arguments — environment variables only.
 - Match-scoring must be simple/explainable, not ML — auditable by
   inspection.
-- TDD for all new work; regression tests, not just manual verification.
+- Risk-tiered Spec-First SDD for multi-workspace or safety/security-boundary
+  work (`docs/AI_SDLC.md`) plus strict TDD and deterministic Vitest hygiene,
+  layering, and spec harness verification (`npm run verify`).
 - Free-tier GitHub CI/security tooling (Dependabot, secret scanning,
   CodeQL, branch protection).
 - AGPL-3.0 license.

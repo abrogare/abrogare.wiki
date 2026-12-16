@@ -7,13 +7,15 @@ in the repo — this page is a summary; the repo file is authoritative.
 ## High-level layout
 
 ```
-packages/core     — broker registry, removal engine, PII-source abstraction,
-                     multi-person encrypted household store, email deletion
-                     and reply-triage engine, Playwright/FlareSolverr
-                     adapters, and CI repo-hygiene leak scanner (shared by
+packages/core     — broker registry, removal engine, request throttler and
+                     rate-limit cooldowns, PII-source abstraction, multi-person
+                     encrypted household store, email deletion and reply-triage
+                     engine, Playwright/FlareSolverr adapters, and deterministic
+                     hygiene, architecture, and spec harness tests (shared by
                      every surface)
 apps/cli          — local-first CLI client (built, working)
-apps/web          — local-only Hono 5 Web UI (127.0.0.1:4173, built, working)
+apps/web          — local/LAN HTTPS Hono 5 Web UI (default 127.0.0.1:4173 over
+                     HTTPS, opt-in hardened LAN Docker — built, working)
 apps/cloud        — (scaffolded, de-scoped) Terraform + Lambda, see below
 ```
 
@@ -64,6 +66,12 @@ chokepoint (`runRemoval()`), not left to per-adapter discipline.
   model for a PII-handling tool.
 - **Passphrases/tokens: environment variables only, never CLI flags** —
   flag values land in shell history and are visible to other processes.
+- **Repo-native Spec-First SDD & deterministic Vitest harness over external
+  SDD CLIs (2026-12-15).** Uses zero-dependency Markdown templates (`specs/`),
+  a 100-line prescriptive `AGENTS.md` with a code-over-stale-prose precedence
+  rule, and deterministic Vitest sensors (`architecture-harness.test.ts` and
+  `spec-harness.test.ts`) rather than external CLI scaffolding (`spec-kit`,
+  `OpenSpec`, `BMAD`, or `Kiro`).
 
 ## Storage backends
 

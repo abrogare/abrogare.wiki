@@ -1,6 +1,6 @@
 # Project Status & MVP
 
-**Last updated: 2026-12-15 (PRs #62–#65 — SAST/Gitleaks/Trivy v0.77.0 CI Hardening, Optional Automated TLS SMTP/IMAPS Email Transport, Solver-Backed Turnstile/Cloudflare Search, and Per-Broker/Family Request Throttling & Rate-Limit Cooldowns).** This page is
+**Last updated: 2026-12-15 (PRs #62–#69 — SAST/Gitleaks/Trivy v0.77.0 CI Hardening, Automated TLS SMTP/IMAPS Email Transport, Solver-Backed Search, Broker Request Throttling & Cooldowns, Relationship/Solver UI Fixes, and Repo-Native AI SDLC, Spec-First SDD, and Deterministic Vitest Harness).** This page is
 intentionally blunt — see also
 [`docs/ROADMAP.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/ROADMAP.md)
 in the repo, which this page summarizes.
@@ -36,7 +36,7 @@ covers:
   breakdown, listing links, exact sent vs. withheld fields, and opt-out
   preview, while `JsonlRunLogger` strips all of that before writing to disk.
 - Encrypted, multi-person, relationship-aware household storage, now
-  reachable from **both** the CLI and a local-only web GUI sharing one
+  reachable from **both** the CLI and the local/LAN HTTPS Web GUI sharing one
   implementation (`packages/core/src/people/person-commands.ts`,
   `packages/core/src/brokers/run-for-person.ts`,
   `packages/core/src/brokers/registry.ts`).
@@ -87,9 +87,12 @@ covers:
   image build (`--cap-drop=ALL --read-only` Playwright + default-HTTPS + DISA
   STIG header smoke test), Dependabot alerts and version updates with a 7-day
   supply-chain cooldown across npm, Docker, and GitHub Actions, explicit
-  16-byte AES-256-GCM `authTagLength` hardening, CI repo-hygiene PII/secret
-  leak test (`repo-hygiene.test.ts`), and **571 passing tests** across
-  `packages/core` (442), `apps/cli` (41), and `apps/web` (88).
+  16-byte AES-256-GCM `authTagLength` hardening, CI `node --check public/app.js`
+  frontend syntax check, deterministic Vitest hygiene, architecture, and spec
+  harness sensors (`repo-hygiene.test.ts`, `architecture-harness.test.ts`, and
+  `spec-harness.test.ts`), structured Stage-0 GitHub Issue intake forms,
+  single-command `npm run verify`, and **583 passing tests across 64 test
+  files** (`packages/core` 454, `apps/cli` 41, and `apps/web` 88).
   The repository follows GitHub Flow (short-lived branches, Conventional
   Commits, squash-only PRs, and a client-side `.githooks/pre-push` guard
   blocking direct pushes to `main`). The repository is currently private on
@@ -106,15 +109,11 @@ covers:
    happened across the project's life; still the single most important
    unmet milestone (now testable end to end via the automated Purelymail /
    Migadu SMTP + IMAPS email workflow or automated web paths).
-2. **Broker request throttling and cooldowns** — per-broker pacing, jitter,
-   and automatic cooldowns after `WAF_RATE_LIMITED` / HTTP 429 / `"Too many
-   requests"` responses (observed live on InfoTracer and That'sThem,
-   especially across multi-person households and shared-owner broker pairs).
-3. **Live post-submit DOM capture for InfoTracer and BeenVerified's 13-state
+2. **Live post-submit DOM capture for InfoTracer and BeenVerified's 13-state
    portal** — both solver-backed search paths are wired and fail closed on
    unrecognized HTML (`UNVERIFIED_RESULT_DOM`), awaiting first live capture
    with a local Turnstile/FlareSolverr daemon on a non-rate-limited IP.
-4. **Self-hosted reCAPTCHA v2 solver** (issue #12) — backlogged; no clean,
+3. **Self-hosted reCAPTCHA v2 solver** (issue #12) — backlogged; no clean,
    free, Playwright-automatable option found yet for ABC/USPhonebook's
    real reCAPTCHA gates.
 

@@ -4,9 +4,25 @@ Full detail lives in
 [`CONTRIBUTING.md`](https://github.com/OptOutOS/optoutos/blob/main/CONTRIBUTING.md)
 in the repo — this page summarizes.
 
-## Required workflow: Test-Driven Development
+## Required workflow: Risk-Tiered AI SDLC, Spec-First SDD, and Strict TDD
 
-All new code (features, bug fixes, adapter changes) must follow strict TDD:
+See [`docs/AI_SDLC.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/AI_SDLC.md)
+and [`specs/README.md`](https://github.com/OptOutOS/optoutos/blob/main/specs/README.md)
+for the full playbook. Pick the lane before coding:
+
+- **Lane 0 — Spike / Discovery:** Bounded read-only probes for unknown broker
+  behavior or exploratory UX; record facts and discard spike code before
+  writing a spec.
+- **Lane 1 — Lite (TDD-only):** Obvious 1–2 file fixes, copy updates, or
+  chores outside safety, privacy, and security boundaries.
+- **Lane 2 — Full Spec-First SDD:** Required for multi-workspace changes, 3+
+  production files with new behavior, safety/privacy/security boundaries, new
+  persisted schema fields, or new broker/transport integrations. Write a
+  ~1-page EARS spec (`specs/<NNN>-<short-slug>.md`), implement via TDD citing
+  each `AC-N`, run a fresh-context adversarial review, and archive the spec to
+  `specs/archive/` before merging.
+
+All new code (features, bug fixes, and adapter changes) must follow strict TDD:
 
 1. **RED** — write a test for the new behavior first. Run it. Watch it fail
    for the right reason.
@@ -21,20 +37,19 @@ check is a privacy regression, not just a bug.
 
 ## Git workflow (GitHub Flow)
 
-Never commit or push directly to `main`. Create a short-lived `<type>/<short-slug>` branch from an up-to-date `main`, use Conventional Commits, open a Pull Request, and squash-merge only after all CI checks are green. Running `npm install` activates the tracked `.githooks/pre-push` guard automatically.
+Never commit or push directly to `main`. Create a short-lived `<type>/<short-slug>` branch from an up-to-date `main`, use Conventional Commits, complete the PR Evidence Packet in `.github/pull_request_template.md`, open a Pull Request, and squash-merge only after all CI checks are green. Running `npm install` activates the tracked `.githooks/pre-push` guard automatically.
 
 ## Before opening a PR
 
 ```bash
-npm install         # from repo root
-npm run lint         # Rslint, must be clean
-npm run typecheck    # tsc --noEmit, must be clean
-npm run build        # must succeed
-npm test             # all tests must pass
+npm install         # from repo root (installs deps and activates .githooks)
+npm run verify      # build, Rslint (69 rules), tsc --noEmit, all 583 tests
+                    # (including hygiene, layering, and spec harnesses), and
+                    # node --check apps/web/public/app.js
 ```
 
-CI runs the same checks on every push/PR and is required by branch
-protection — a PR cannot merge without it passing.
+CI runs the same checks (plus `npm audit`, Gitleaks, Semgrep, Trivy, and the
+hardened Docker HTTPS smoke test) on every push and PR.
 
 ## Adding a new broker adapter
 
