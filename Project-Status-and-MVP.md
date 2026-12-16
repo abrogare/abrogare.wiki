@@ -1,6 +1,6 @@
 # Project Status & MVP
 
-**Last updated: 2026-12-15 (PRs #62–#69 — SAST/Gitleaks/Trivy v0.77.0 CI Hardening, Automated TLS SMTP/IMAPS Email Transport, Solver-Backed Search, Broker Request Throttling & Cooldowns, Relationship/Solver UI Fixes, and Repo-Native AI SDLC, Spec-First SDD, and Deterministic Vitest Harness).** This page is
+**Last updated: 2026-12-15 (PRs #62–#71 — SAST/Gitleaks/Trivy v0.77.0 CI Hardening, Automated TLS SMTP/IMAPS Email Transport, Solver-Backed Search, Broker Request Throttling & Cooldowns, Repo-Native AI SDLC / Spec-First SDD Harness, and Four New Live-Searchable US Broker Adapters).** This page is
 intentionally blunt — see also
 [`docs/ROADMAP.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/ROADMAP.md)
 in the repo, which this page summarizes.
@@ -13,10 +13,10 @@ meaningful fraction of target brokers, unattended, repeatably.
 
 | Requirement | Status |
 |---|---|
-| Real working search for 6+/12 brokers | ✅ **6/12 live-searchable** — 5 direct headless Chromium (`beenverified` 38-state `/people/`, `intelius`, `spokeo`, `thatsthem` with Turnstile solver fallback, and `usphonebook`) + 1 via local FlareSolverr (`advancedbackgroundchecks`); remaining 6 honestly fail closed with `requires_manual_verification` (0 PII sent; `clustrmaps` DNS-sinkholed to `127.0.0.1`, `radaris` transferred 2026-08-27) |
+| Real working search for 6+/12 brokers | ✅ **10/16 live-searchable** — 9 direct headless Chromium (`beenverified` 38-state `/people/`, `instantcheckmate`, `intelius`, `peoplefinders`, `searchpeoplefree`, `spokeo`, `thatsthem` with Turnstile solver fallback, `truthfinder`, and `usphonebook`) + 1 via local FlareSolverr (`advancedbackgroundchecks`); remaining 6 honestly fail closed with `requires_manual_verification` (0 PII sent; `clustrmaps` DNS-sinkholed to `127.0.0.1`, `radaris` transferred 2026-08-27) |
 | At least one verified real removal submission | ❌ Zero — automated web paths either require a live confirmed match or fail closed on CAPTCHA/account gates (issue #8), and the new email deletion workflow has been live-tested on synthetic data rather than a real confirmed removal |
 | Real-browser CAPTCHA/Turnstile solver | ✅ Built and live-verified (EzSolver-compatible), with `data-callback` invocation (e.g., InfoTracer's `onRmdTurnstileOk`) and enclosing-form token injection; wired into That'sThem, InfoTracer, and BeenVerified's 13-state `/svc/optout/search/` path with hostname-only error redaction. Free self-hosted reCAPTCHA v2 image/audio solving is policy-approved, though no clean Playwright-automatable option was found (issue #12, backlogged) |
-| Email-based removal path | ✅ Shipped (issue #9, PR #63) — zero-credential `mailto:` / Copy default **plus** optional zero-dependency TLS-enforced SMTP (`465` TLS / `587` mandatory `STARTTLS`) and read-only IMAPS (`993`, `EXAMINE` + `BODY.PEEK`) transport with Purelymail, Migadu, Fastmail, and Custom presets, per-broker alias routing (`symbolic_subaddress`, `plus_subaddress`, `domain_prefix`), rolling 24h send caps, reply deduplication (`lastReplyMessageId`), vault-only masked App Passwords, verified compliance emails on 9/12 adapters, 25 privacy-law jurisdictions + California DROP, ≥60% match-gated deletion and follow-up letters, deterministic local reply triage, encrypted `BrokerEmailRequest` lifecycle, and Settings + Review Modal Section 4 UI |
+| Email-based removal path | ✅ Shipped (issue #9, PR #63) — zero-credential `mailto:` / Copy default **plus** optional zero-dependency TLS-enforced SMTP (`465` TLS / `587` mandatory `STARTTLS`) and read-only IMAPS (`993`, `EXAMINE` + `BODY.PEEK`) transport with Purelymail, Migadu, Fastmail, and Custom presets, per-broker alias routing (`symbolic_subaddress`, `plus_subaddress`, `domain_prefix`), rolling 24h send caps, reply deduplication (`lastReplyMessageId`), vault-only masked App Passwords, verified compliance emails on 13/16 adapters, 25 privacy-law jurisdictions + California DROP, ≥60% match-gated deletion and follow-up letters, deterministic local reply triage, encrypted `BrokerEmailRequest` lifecycle, and Settings + Review Modal Section 4 UI |
 | Scheduled/recurring runs | ✅ Built and live-verified — `schedule-run` CLI command with vault settings, `dismissedCandidates`, reload-merge concurrency safety, shared stealth browser, and non-PII JSONL audit log |
 | **Local web GUI** | ✅ Shipped (issues #9, #13, #14, #15, PRs #51–#61) — Hono 5 local/LAN Web UI (`4173`) with default HTTPS (`OPTOUTOS_TLS=auto`), `HttpOnly; SameSite=Strict; Secure` session cookies, configurable inactivity auto-lock (which cancels active runs), strict CSP/clickjacking/Origin guards, BWS and passphrase unlock with exponential brute-force backoff and fail-closed LAN BWS unlock guard (`OPTOUTOS_WEB_UNLOCK_SECRET`), authenticated `/api/system/status` probes, encrypted **Settings** modal, household/relationship CRUD with offline USPS Pub 28 + opt-in US Census address verification and per-person authorized-agent capacity roles, per-person broker dashboard, minimum-evidence-gated match scoring + tie warnings, targeted `candidateId` takedown, persistent encrypted **"Not me"** suppression + cross-broker doppelgänger scoring, Review & Request Transparency modal, and PII-free audit log viewer |
 | Packaged install (not "clone + npm build") | ✅ Shipped as CIS-hardened Docker / Rancher Desktop container (2026-12-14) — multi-stage `Dockerfile` (`mcr.microsoft.com/playwright:v1.66.0-noble`, non-root `pwuser`, SHA-256-verified `bws` v2.1.0), CIS-hardened `compose.yml` (`cap_drop: [ALL]`, `read_only: true` + `noexec,nosuid` `/tmp` tmpfs, `pids_limit: 512`, `mem_limit: 2g`, `no-new-privileges:true`, optional `--profile flaresolverr`, `--profile byparr`, and `--profile cli`), **HTTPS by default** (`OPTOUTOS_TLS=auto`), and `docs/DOCKER.md` + `docs/SECURITY_BENCHMARKS.md` (native desktop installer still deferred) |
@@ -69,9 +69,9 @@ covers:
   default, and optional zero-dependency `node:net`/`node:tls` SMTP + read-only
   IMAPS transport with per-broker aliases, 24h send caps, and vault-only App
   Passwords.
-- **Per-broker & shared-owner-family request throttling and rate-limit cooldowns (`packages/core/src/brokers/throttler.ts`, PR #65)**
+- **Per-broker & shared-owner-family request throttling and rate-limit cooldowns (`packages/core/src/brokers/throttler.ts`, PRs #65 & #71)**
   — paces consecutive requests to the same broker or shared-WAF family
-  (`spokeo` + `thatsthem`; `usphonebook` + `advancedbackgroundchecks`) with a
+  (`spokeo` + `thatsthem`; `usphonebook` + `advancedbackgroundchecks`; `intelius` + `truthfinder` + `instantcheckmate`) with a
   configurable jittered gap (default `10 s` + `0–8 s` random jitter),
   interleaves same-family adapters in household/scheduled runs, and trips an
   automatic exponential cooldown (`30 m → 60 m → 120 m` cap) on HTTP `429` /
@@ -91,8 +91,8 @@ covers:
   frontend syntax check, deterministic Vitest hygiene, architecture, and spec
   harness sensors (`repo-hygiene.test.ts`, `architecture-harness.test.ts`, and
   `spec-harness.test.ts`), structured Stage-0 GitHub Issue intake forms,
-  single-command `npm run verify`, and **583 passing tests across 64 test
-  files** (`packages/core` 454, `apps/cli` 41, and `apps/web` 88).
+  single-command `npm run verify`, and **637 passing tests across 68 test
+  files** (`packages/core` 507, `apps/cli` 41, and `apps/web` 89).
   The repository follows GitHub Flow (short-lived branches, Conventional
   Commits, squash-only PRs, and a client-side `.githooks/pre-push` guard
   blocking direct pushes to `main`). The repository is currently private on
