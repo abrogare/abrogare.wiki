@@ -43,26 +43,31 @@ automated interaction here exists exclusively for the user's own opt-out,
 never for scraping broker data. Flagged explicitly so it's visible to
 contributors and self-hosters, not left implicit.
 
-## Anti-bot / CAPTCHA policy (revised 2026-09-09)
+## Anti-bot / CAPTCHA policy (updated 2026-12-16, Spec 003)
 
-**Bypass anti-bot challenges — including interactive CAPTCHA/Turnstile/
-reCAPTCHA — using a real-browser-based, locally-run solver when one is
-available and working** (e.g. a self-hosted
-[EzSolver](https://github.com/ismoiloffS/EzSolver) or
-[Theyka/Turnstile-Solver](https://github.com/Theyka/Turnstile-Solver)
-instance — same self-hosted-HTTP-service pattern already used for
-FlareSolverr). This reverses the project's original hard "never bypass"
-line after a live broker survey found 7 of 12 target brokers blocked
-specifically by Cloudflare/Turnstile on their web forms — the single
-largest blocker category by far.
+**Bypass anti-bot challenges — including Cloudflare passive JS interstitials
+and interactive Turnstile challenges — using a real-browser-based, locally-run
+solver:**
+
+1. **Built-in on-demand `patchright` solver (default ON, PR #76):** runs 100%
+   locally inside OptOutOS using the Chromium binary already installed for
+   Playwright under an on-demand Linux `Xvfb` display, serialized through a
+   single-slot mutex (`maxConcurrent = 1`) in an ephemeral zero-cookie browser
+   context with strict HTTPS/non-private-IP SSRF validation, pre/post DNS
+   rebinding checks, passive redirect guarding, and zero access to household
+   vault data. Disable via `OPTOUTOS_BUILTIN_SOLVER=0` or **Settings →
+   Anti-Bot Solvers**.
+2. **Optional self-hosted external overrides:** local/LAN/Compose-internal
+   `FLARESOLVERR_URL` (FlareSolverr / Byparr) or `TURNSTILE_SOLVER_URL`
+   (EzSolver / Turnstile-Solver) take priority when configured, with automatic
+   fallback to the built-in solver.
 
 **Still a hard line, unchanged:** no third-party paid CAPTCHA-solving API
 (2Captcha, CapSolver, Scrappey, etc.) — sending the challenge/traffic to an
 external company reintroduces exactly the third-party-trust problem this
-project exists to avoid. If no working local solver exists for a given
-challenge type, the adapter still fails closed to
-`requires_manual_verification` — never guess, fabricate, or retry
-indefinitely.
+project exists to avoid. If no working local solver clears a given challenge
+type, the adapter still fails closed to `requires_manual_verification` — never
+guess, fabricate, or retry indefinitely.
 
 **Email-based removal is now the last resort**, not the primary anti-bot
 workaround — used only when no technical path (API, or form with/without

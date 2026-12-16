@@ -33,7 +33,7 @@ your locally-stored full profile *on your own device*, and only submit a
 removal request once a match is confirmed with real confidence. The broker
 never receives more of your PII than the search step strictly required.
 
-## Current honest status (2026-12-15, PRs #62–#71 — SAST/Trivy CI Hardening, Automated TLS SMTP/IMAPS Transport, Solver-Backed Search, Broker Request Throttling & Cooldowns, Repo-Native AI SDLC / Spec-First SDD Harness, and Four New Live-Searchable US Broker Adapters)
+## Current honest status (2026-12-16, PRs #62–#76 — Built-In Out-of-the-Box Cloudflare & Turnstile Solver, PII-Free Audit Log Export, Four New Live-Searchable US Broker Adapters, Repo-Native AI SDLC / Spec-First SDD Harness, Automated TLS SMTP/IMAPS Transport, and SAST/Trivy CI Hardening)
 
 🚧 **Working spike / pre-alpha with a hardened core and functional local Web UI** — not yet an MVP. See
 [Project Status & MVP](Project-Status-and-MVP) for exactly what that means

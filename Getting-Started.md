@@ -49,42 +49,34 @@ works, you're ready to try a real search — see
 
 ## A note on realistic expectations
 
-**Three brokers** (`spokeo`, `intelius`, `usphonebook`) support live direct
-search via Playwright, and a fourth (`advancedbackgroundchecks`) works with
-local FlareSolverr. Every other broker id currently returns
-`requires_manual_verification` with zero PII sent — this is honest, not
-broken. Nine brokers have verified compliance emails for drafting
-match-gated deletion letters and triaging broker replies inside the Web UI
-Review modal. See [Broker Coverage Status](Broker-Coverage-Status) for the
-live-verified state of all brokers, and
-[Project Status & MVP](Project-Status-and-MVP) for what's actually done vs.
-still needed.
+**Ten of sixteen registered brokers** support live search **out of the box** —
+no FlareSolverr, Byparr, or Turnstile sidecar container needed (`advancedbackgroundchecks`,
+`beenverified`, `instantcheckmate`, `intelius`, `peoplefinders`, `searchpeoplefree`,
+`spokeo`, `thatsthem`, `truthfinder`, and `usphonebook`). Every other broker id
+currently returns `requires_manual_verification` with zero PII sent — this is
+honest, not broken. **Thirteen brokers** have verified compliance emails for
+drafting match-gated deletion letters and triaging broker replies inside the
+Web UI Review modal, and the Logs page includes **Copy Summary** and **Export
+JSON** buttons for PII-free audit exports. See
+[Broker Coverage Status](Broker-Coverage-Status) for the live-verified state of
+all brokers, and [Project Status & MVP](Project-Status-and-MVP) for what's
+actually done vs. still needed.
 
-## FlareSolverr (needed for `advancedbackgroundchecks`, optional fallback for `spokeo`)
+## Built-in Cloudflare & Turnstile solver (and optional external overrides)
 
-`advancedbackgroundchecks` sits behind a passive Cloudflare JS challenge
-(and `spokeo` can fall back to FlareSolverr if direct Playwright is
-challenged). OptOutOS clears passive JS challenges via a self-hosted
-[FlareSolverr](https://github.com/FlareSolverr/FlareSolverr) instance:
+OptOutOS includes a **built-in, on-demand `patchright` Cloudflare & Turnstile
+solver** enabled by default (using the Playwright Chromium already bundled in
+the container under an on-demand Linux `Xvfb` display — zero extra containers
+and zero idle RAM). It launches an isolated, zero-cookie browser context only
+when a broker serves a Cloudflare interstitial or Turnstile widget, and tears
+down immediately afterward.
 
-```bash
-git clone https://github.com/FlareSolverr/FlareSolverr.git
-cd FlareSolverr
-python -m venv venv
-./venv/bin/pip install -r requirements.txt   # or venv\Scripts\pip on Windows
-# See FlareSolverr's own README for Chrome/Chromium setup specifics.
-python flaresolverr.py
-```
-
-Once it's serving on `http://localhost:8191`, set:
-
-```bash
-export FLARESOLVERR_URL=http://localhost:8191
-```
-
-before running `optoutos run` against `advancedbackgroundchecks` or
-`spokeo`. `usphonebook`'s search uses a direct Playwright browser session
-instead and doesn't need FlareSolverr.
+You can toggle it off via **Settings → Anti-Bot Solvers** in the Web UI or
+`OPTOUTOS_BUILTIN_SOLVER=0`, or optionally point `FLARESOLVERR_URL` /
+`TURNSTILE_SOLVER_URL` at your own self-hosted local/LAN sidecar (which takes
+priority with automatic fallback to the built-in solver). See
+[`docs/FLARESOLVERR.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/FLARESOLVERR.md)
+for details.
 
 ## Running recurring checks
 
