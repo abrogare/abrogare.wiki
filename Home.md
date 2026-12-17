@@ -9,6 +9,23 @@ version-controlled source for all of this content lives in the repo's
 root-level governance files. If the two ever disagree, the repo is correct —
 open an issue.
 
+
+### Why the Name "Abrogare"?
+
+***Abrogare*** *(Latin: to formally repeal, annul, or revoke by right or law — the root of the English word "abrogate").*
+
+Privacy is a right, not a favor to beg for — you are formally revoking a broker's claim to your personal data, on your own machine, under your own control.
+
+### Why Abrogare Is Different — No Broker Data Enrichment
+
+Most commercial data-removal services collect a complete, user-verified dossier and send it across their broker list. That hands brokers **verified, truthful data** to add new records, link profiles, or correct stale and inaccurate entries — so when you are relisted later, the broker's data is *more accurate* because the removal service fed them the truth.
+
+Abrogare rejects that completely:
+- **We never send your info to a broker that does not have you listed** (search-first with minimal fields, local confidence & evidence gates, fail closed).
+- **We never send more data than the broker already has** (minimal `searchFields` and strictly minimal deletion disclosures).
+- **We never correct or enrich a broker's database** with fresh, verified personal details.
+- **Zero central PII server** (encrypted locally with AES-256-GCM + `scrypt` or in your own Bitwarden Secrets Manager vault).
+
 ## Start here
 
 - **New user?** → [Getting Started](Getting-Started) — install, run your
