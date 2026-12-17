@@ -12,7 +12,7 @@ open an issue.
 
 ### Why the Name "Abrogare"?
 
-***Abrogare*** *(Latin: to repeal, annul, or revoke — the root of the English word "abrogate").*
+***Abrogare*** *(Latin: to formally repeal, annul, or revoke by right or law — the root of the English word "abrogate").*
 
 We chose **Abrogare** as a statement of principle: privacy should be a right, not a favor you ask brokers for or a subscription you rent from a third party. In practice, outside a few jurisdictions (such as California), most US data brokers face little legal recourse if they relist you later — removals are often temporary until laws change, which is why Abrogare includes scheduled re-checks.
 
