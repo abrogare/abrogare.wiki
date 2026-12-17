@@ -1,7 +1,7 @@
 # Broker Coverage Status
 
 Full detail, including per-broker verification notes, lives in
-[`docs/BROKER_STATUS.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/BROKER_STATUS.md)
+[`docs/BROKER_STATUS.md`](https://github.com/abrogare/abrogare/blob/main/docs/BROKER_STATUS.md)
 in the repo (kept current there — this page summarizes the state as of
 2026-12-16, through Round 22 / PR #76).
 

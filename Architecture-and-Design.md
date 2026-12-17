@@ -1,7 +1,7 @@
 # Architecture & Design
 
 Full detail lives in
-[`docs/DESIGN.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/DESIGN.md)
+[`docs/DESIGN.md`](https://github.com/abrogare/abrogare/blob/main/docs/DESIGN.md)
 in the repo — this page is a summary; the repo file is authoritative.
 
 ## High-level layout

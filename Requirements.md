@@ -1,7 +1,7 @@
 # Requirements
 
 Full detail lives in
-[`docs/REQUIREMENTS.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/REQUIREMENTS.md)
+[`docs/REQUIREMENTS.md`](https://github.com/abrogare/abrogare/blob/main/docs/REQUIREMENTS.md)
 in the repo — this page is a summary.
 
 ## Must-have (the core promise)

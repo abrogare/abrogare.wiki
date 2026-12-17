@@ -5,7 +5,7 @@ your personal data from online data brokers ("people search" sites).
 
 This wiki is the human-friendly front door; the authoritative,
 version-controlled source for all of this content lives in the repo's
-[`docs/`](https://github.com/OptOutOS/optoutos/tree/main/docs) folder and
+[`docs/`](https://github.com/abrogare/abrogare/tree/main/docs) folder and
 root-level governance files. If the two ever disagree, the repo is correct —
 open an issue.
 

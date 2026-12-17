@@ -5,12 +5,12 @@
 No local Node.js or Playwright Chromium installation required:
 
 ```bash
-git clone https://github.com/OptOutOS/optoutos.git
-cd optoutos
+git clone https://github.com/abrogare/abrogare.git
+cd abrogare
 docker compose up -d --build
 ```
 
-Open **https://127.0.0.1:4173** in your browser. Both encryption at rest (`AES-256-GCM` + `scrypt` or Bitwarden Secrets Manager) and encryption in transit (HTTPS with an auto-generated, persisted ECDSA P-256 self-signed cert in `/data/tls`, or bring-your-own Let's Encrypt / CA PEMs) are enabled by default. To serve directly on a NAS / LAN IP and any custom port, set `ABROGARE_PUBLISH_HOST=0.0.0.0`, `ABROGARE_WEB_PORT=<port>`, and `ABROGARE_ALLOWED_ORIGIN=https://<nas-ip>:<port>` (or `https://<fqdn>` with Let's Encrypt DNS-01 certs or behind a TLS reverse proxy). The container runs strictly as non-root `pwuser` and bundles matching Chromium and the SHA-256-verified Bitwarden Secrets Manager CLI (`bws`). See [`docs/DOCKER.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/DOCKER.md) for NAS/LAN setup, Let's Encrypt DNS-01 options, Bitwarden Secrets Manager mode, the optional internal-only `--profile flaresolverr` sidecar, and one-shot `schedule-run`.
+Open **https://127.0.0.1:4173** in your browser. Both encryption at rest (`AES-256-GCM` + `scrypt` or Bitwarden Secrets Manager) and encryption in transit (HTTPS with an auto-generated, persisted ECDSA P-256 self-signed cert in `/data/tls`, or bring-your-own Let's Encrypt / CA PEMs) are enabled by default. To serve directly on a NAS / LAN IP and any custom port, set `ABROGARE_PUBLISH_HOST=0.0.0.0`, `ABROGARE_WEB_PORT=<port>`, and `ABROGARE_ALLOWED_ORIGIN=https://<nas-ip>:<port>` (or `https://<fqdn>` with Let's Encrypt DNS-01 certs or behind a TLS reverse proxy). The container runs strictly as non-root `pwuser` and bundles matching Chromium and the SHA-256-verified Bitwarden Secrets Manager CLI (`bws`). See [`docs/DOCKER.md`](https://github.com/abrogare/abrogare/blob/main/docs/DOCKER.md) for NAS/LAN setup, Let's Encrypt DNS-01 options, Bitwarden Secrets Manager mode, the optional internal-only `--profile flaresolverr` sidecar, and one-shot `schedule-run`.
 
 ## Option 2: Local Node.js build
 
@@ -24,8 +24,8 @@ Open **https://127.0.0.1:4173** in your browser. Both encryption at rest (`AES-2
 ## Clone and build
 
 ```bash
-git clone https://github.com/OptOutOS/optoutos.git
-cd optoutos
+git clone https://github.com/abrogare/abrogare.git
+cd abrogare
 npm install
 npx playwright install chromium
 npm run build
@@ -75,7 +75,7 @@ You can toggle it off via **Settings → Anti-Bot Solvers** in the Web UI or
 `ABROGARE_BUILTIN_SOLVER=0`, or optionally point `FLARESOLVERR_URL` /
 `TURNSTILE_SOLVER_URL` at your own self-hosted local/LAN sidecar (which takes
 priority with automatic fallback to the built-in solver). See
-[`docs/FLARESOLVERR.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/FLARESOLVERR.md)
+[`docs/FLARESOLVERR.md`](https://github.com/abrogare/abrogare/blob/main/docs/FLARESOLVERR.md)
 for details.
 
 ## Running recurring checks
@@ -84,5 +84,5 @@ Once you've added yourself via `optoutos person add` (see
 [Running a Test Search](Running-a-Test-Search)), you can run
 `optoutos schedule-run --store <path>` to re-check every broker whose
 re-check interval has elapsed (default ~100 days, dry-run by default). See
-[`docs/SCHEDULING.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/SCHEDULING.md)
+[`docs/SCHEDULING.md`](https://github.com/abrogare/abrogare/blob/main/docs/SCHEDULING.md)
 in the repo for cadence rationale and cron/Task Scheduler setup.

@@ -1,13 +1,13 @@
 # Contributing
 
 Full detail lives in
-[`CONTRIBUTING.md`](https://github.com/OptOutOS/optoutos/blob/main/CONTRIBUTING.md)
+[`CONTRIBUTING.md`](https://github.com/abrogare/abrogare/blob/main/CONTRIBUTING.md)
 in the repo — this page summarizes.
 
 ## Required workflow: Risk-Tiered AI SDLC, Spec-First SDD, and Strict TDD
 
-See [`docs/AI_SDLC.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/AI_SDLC.md)
-and [`specs/README.md`](https://github.com/OptOutOS/optoutos/blob/main/specs/README.md)
+See [`docs/AI_SDLC.md`](https://github.com/abrogare/abrogare/blob/main/docs/AI_SDLC.md)
+and [`specs/README.md`](https://github.com/abrogare/abrogare/blob/main/specs/README.md)
 for the full playbook. Pick the lane before coding:
 
 - **Lane 0 — Spike / Discovery:** Bounded read-only probes for unknown broker
