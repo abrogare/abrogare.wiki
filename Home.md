@@ -12,19 +12,19 @@ open an issue.
 
 ### Why the Name "Abrogare"?
 
-***Abrogare*** *(Latin: to formally repeal, annul, or revoke by right or law — the root of the English word "abrogate").*
+***Abrogare*** *(Latin: to repeal, annul, or revoke — the root of the English word "abrogate").*
 
-Privacy is a right, not a favor to beg for — you are formally revoking a broker's claim to your personal data, on your own machine, under your own control.
+We chose **Abrogare** as a statement of principle: privacy should be a right, not a favor you ask brokers for or a subscription you rent from a third party. In practice, outside a few jurisdictions (such as California), most US data brokers face little legal recourse if they relist you later — removals are often temporary until laws change, which is why Abrogare includes scheduled re-checks.
 
-### Why Abrogare Is Different — No Broker Data Enrichment
+### Why Abrogare Is Different — Avoiding Accidental Broker Data Enrichment
 
-Most commercial data-removal services collect a complete, user-verified dossier and send it across their broker list. That hands brokers **verified, truthful data** to add new records, link profiles, or correct stale and inaccurate entries — so when you are relisted later, the broker's data is *more accurate* because the removal service fed them the truth.
+Most commercial data-removal services collect a complete, user-verified profile and send broad removal requests across their broker list. Even when done in good faith, mass-sending full, truthful profiles has an unintended side effect: brokers receive **fresh, user-verified data** — including for people they did not previously list, or for stale and inaccurate records. A broker may unlist the profile for a period, only for it to reappear later with *more accurate data* as a byproduct of the removal request itself.
 
-Abrogare rejects that completely:
+Abrogare is built to avoid that trap:
 - **We never send your info to a broker that does not have you listed** (search-first with minimal fields, local confidence & evidence gates, fail closed).
 - **We never send more data than the broker already has** (minimal `searchFields` and strictly minimal deletion disclosures).
-- **We never correct or enrich a broker's database** with fresh, verified personal details.
-- **Zero central PII server** (encrypted locally with AES-256-GCM + `scrypt` or in your own Bitwarden Secrets Manager vault).
+- **We never correct inaccurate or incomplete broker data** by supplying extra or verified details as a byproduct of opting out.
+- **Zero central PII server** (your household data stays in your own local encrypted vault).
 
 ## Start here
 
