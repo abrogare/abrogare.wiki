@@ -22,7 +22,7 @@ Most commercial data-removal services collect a complete, user-verified profile 
 
 Abrogare takes a local-first, search-first approach:
 - **No removal request to a searchable broker that does not have you listed** (search-first with minimal `searchFields`, local confidence & evidence gates, fail closed; non-public registry brokers require explicit per-broker opt-in).
-- **Minimized deletion disclosures** (street, ZIP, DOB, phones, middle name, relatives, and unused former names are withheld; strict broker-observed-only payload enforcement is tracked in Spec 011).
+- **Minimized, observed-only deletion disclosures (Spec 011 / PR #98):** every Tier A removal form and email is structurally gated to transmit strictly broker-observed fields plus a reply alias — withholding street, ZIP, DOB, phones, middle name, relatives, and unobserved names by default.
 - **Zero central PII server** (your household data stays in your own local encrypted vault with zero telemetry).
 
 ## Start here
@@ -49,7 +49,7 @@ your locally-stored full profile *on your own device*, and only submit a
 removal request once a match is confirmed with real confidence. The broker
 never receives more of your PII than the search step strictly required.
 
-## Current honest status (2026-12-17, PRs #62–#96 — Specs 004–009 (+ Spec 010 rebrand to Abrogare): Overview Dashboard & Unattended Scheduler, Tier 1 PII-Free MCP Server, Two-Tier 625-Broker CalPrivacy Catalog + Custom Brokers & Exclusions, Built-In Recurring Scheduler, First-Class CalPrivacy / CPPA & Delete Act Compliance Matrix, Maiden / Former Names & Name Aliases, Built-In Out-of-the-Box Cloudflare & Turnstile Solver, Automated TLS SMTP/IMAPS Transport, and SAST/CodeQL/Trivy CI Hardening)
+## Current honest status (2026-12-17, PRs #62–#98 — Specs 004–011: Anti-Enrichment Observed-Only Disclosure Gate, Abrogare Rebrand, Overview Dashboard & Unattended Scheduler, Tier 1 PII-Free MCP Server, Two-Tier 625-Broker CalPrivacy Catalog + Custom Brokers & Exclusions, Built-In Recurring Scheduler, First-Class CalPrivacy / CPPA & Delete Act Compliance Matrix, Maiden / Former Names & Name Aliases, Built-In Out-of-the-Box Cloudflare & Turnstile Solver, Automated TLS SMTP/IMAPS Transport, and SAST/CodeQL/Trivy CI Hardening)
 
 🚧 **Working spike / pre-alpha with a hardened core and functional local Web UI** — not yet an MVP. See
 [Project Status & MVP](Project-Status-and-MVP) for exactly what that means
