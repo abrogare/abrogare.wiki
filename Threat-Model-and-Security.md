@@ -50,12 +50,12 @@ and interactive Turnstile challenges — using a real-browser-based, locally-run
 solver:**
 
 1. **Built-in on-demand `patchright` solver (default ON, PR #76):** runs 100%
-   locally inside OptOutOS using the Chromium binary already installed for
+   locally inside Abrogare using the Chromium binary already installed for
    Playwright under an on-demand Linux `Xvfb` display, serialized through a
    single-slot mutex (`maxConcurrent = 1`) in an ephemeral zero-cookie browser
    context with strict HTTPS/non-private-IP SSRF validation, pre/post DNS
    rebinding checks, passive redirect guarding, and zero access to household
-   vault data. Disable via `OPTOUTOS_BUILTIN_SOLVER=0` or **Settings →
+   vault data. Disable via `ABROGARE_BUILTIN_SOLVER=0` or **Settings →
    Anti-Bot Solvers**.
 2. **Optional self-hosted external overrides:** local/LAN/Compose-internal
    `FLARESOLVERR_URL` (FlareSolverr / Byparr) or `TURNSTILE_SOLVER_URL`
@@ -80,5 +80,5 @@ anti-bot solving) is viable at all. See
   variables only — never accepted as CLI flags, since flag values persist
   in shell history and are visible to other processes.
 - Encryption by default: PII at rest is always encrypted (`AES-256-GCM` with explicit 16-byte `authTagLength` + memory-hard `scrypt` `N=32768` for the local file store; Bitwarden Secrets Manager for BWS mode), and optional SMTP/IMAPS App Passwords live strictly inside the encrypted vault and are masked out of every API response. The local/container Web UI serves HTTPS (`TLSv1.2+`) by default with persisted ECDSA P-256 self-signed certificates or bring-your-own Let's Encrypt / CA PEMs; optional SMTP (`465` TLS / `587` mandatory `STARTTLS`) and read-only IMAPS (`993`, `EXAMINE` + `BODY.PEEK`) fail closed on cleartext downgrade.
-- Hardened session, compliance, and container defaults: `HttpOnly; SameSite=Strict; Secure` session cookies, 15-minute inactivity auto-lock (`OPTOUTOS_SESSION_IDLE_MINUTES`), strict CSP/clickjacking/Origin guards, CIS Docker Benchmark & DISA ASD STIG controls (`cap_drop: [ALL]`, `read_only: true`, `pids_limit`, `mem_limit`, `no-new-privileges:true`) — see [`docs/SECURITY_BENCHMARKS.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/SECURITY_BENCHMARKS.md) and [`docs/PRIVACY_COMPLIANCE.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/PRIVACY_COMPLIANCE.md).
+- Hardened session, compliance, and container defaults: `HttpOnly; SameSite=Strict; Secure` session cookies, 15-minute inactivity auto-lock (`ABROGARE_SESSION_IDLE_MINUTES`), strict CSP/clickjacking/Origin guards, CIS Docker Benchmark & DISA ASD STIG controls (`cap_drop: [ALL]`, `read_only: true`, `pids_limit`, `mem_limit`, `no-new-privileges:true`) — see [`docs/SECURITY_BENCHMARKS.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/SECURITY_BENCHMARKS.md) and [`docs/PRIVACY_COMPLIANCE.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/PRIVACY_COMPLIANCE.md).
 - No telemetry, no phone-home, no analytics anywhere in the reference build.

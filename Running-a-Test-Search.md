@@ -2,7 +2,7 @@
 
 This walks through adding yourself to a local encrypted household store and
 running a real, read-only (dry-run) search against a live broker — the same
-steps used to verify OptOutOS during development.
+steps used to verify Abrogare during development.
 
 **Nothing is submitted anywhere in dry-run mode.** Only a public search
 request is made to the broker; the comparison against your stored profile
@@ -11,7 +11,7 @@ happens entirely on your own machine.
 ## 1. Set a passphrase
 
 ```bash
-export OPTOUTOS_PASSPHRASE="pick a strong passphrase — not stored anywhere by this tool"
+export ABROGARE_PASSPHRASE="pick a strong passphrase — not stored anywhere by this tool"
 ```
 
 This encrypts your local household file. There is **no recovery** if you

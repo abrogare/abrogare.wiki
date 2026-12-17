@@ -35,7 +35,7 @@ in the repo (kept current there — this page summarizes the state as of
   email-only confirmation, etc.) — those brokers are deprioritized by
   effort, not excluded from the roadmap.
 - **Built-in real-browser solver (2026-12-16, Spec 003 / PR #76):** an on-demand,
-  locally-run `patchright` solver is enabled by default inside OptOutOS
+  locally-run `patchright` solver is enabled by default inside Abrogare
   (reusing the container's Chromium under on-demand `Xvfb`), replacing
   separate FlareSolverr/Byparr and Turnstile sidecars for non-technical users.
   Remaining blocked brokers are IP/ASN-banned, account-gated, or behind real
