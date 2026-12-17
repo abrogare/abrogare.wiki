@@ -16,15 +16,14 @@ open an issue.
 
 We chose **Abrogare** as a statement of principle: privacy should be a right, not a favor you ask brokers for or a subscription you rent from a third party. In practice, outside a few jurisdictions (such as California), most US data brokers face little legal recourse if they relist you later — removals are often temporary until laws change, which is why Abrogare includes scheduled re-checks.
 
-### Why Abrogare Is Different — Avoiding Accidental Broker Data Enrichment
+### Why Abrogare Is Different
 
-Most commercial data-removal services collect a complete, user-verified profile and send broad removal requests across their broker list. Even when done in good faith, mass-sending full, truthful profiles has an unintended side effect: brokers receive **fresh, user-verified data** — including for people they did not previously list, or for stale and inaccurate records. A broker may unlist the profile for a period, only for it to reappear later with *more accurate data* as a byproduct of the removal request itself.
+Most commercial data-removal services collect a complete, user-verified profile and send broad removal requests across their broker list. Even when done in good faith, mass-sending full profiles has an unintended side effect: brokers can receive fresh, user-verified data for people they did not previously list or for stale and inaccurate records.
 
-Abrogare is built to avoid that trap:
-- **We never send your info to a broker that does not have you listed** (search-first with minimal fields, local confidence & evidence gates, fail closed).
-- **We never send more data than the broker already has** (minimal `searchFields` and strictly minimal deletion disclosures).
-- **We never correct inaccurate or incomplete broker data** by supplying extra or verified details as a byproduct of opting out.
-- **Zero central PII server** (your household data stays in your own local encrypted vault).
+Abrogare takes a local-first, search-first approach:
+- **No removal request to a searchable broker that does not have you listed** (search-first with minimal `searchFields`, local confidence & evidence gates, fail closed; non-public registry brokers require explicit per-broker opt-in).
+- **Minimized deletion disclosures** (street, ZIP, DOB, phones, middle name, relatives, and unused former names are withheld; strict broker-observed-only payload enforcement is tracked in Spec 011).
+- **Zero central PII server** (your household data stays in your own local encrypted vault with zero telemetry).
 
 ## Start here
 
