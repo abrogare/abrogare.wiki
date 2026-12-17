@@ -1,6 +1,6 @@
 # Project Status & MVP
 
-**Last updated: 2026-12-16 (PRs #62–#76 — Built-In Out-of-the-Box `patchright` Cloudflare & Turnstile Solver, PII-Free Audit Log Export, Intelius 404 Fix, Four New Live-Searchable US Broker Adapters, Repo-Native AI SDLC / Spec-First SDD Harness, Automated TLS SMTP/IMAPS Email Transport, and SAST/Gitleaks/Trivy v0.77.0 CI Hardening).** This page is
+**Last updated: 2026-12-17 (PRs #62–#94 — Specs `004`–`007`: Tier 1 PII-Free MCP Server, Two-Tier Broker Catalog with 625 official CalPrivacy Registry entries + custom brokers & exclusions, Built-In Recurring In-App Scheduler, First-Class CalPrivacy / CPPA & California Delete Act Compliance Matrix, Built-In `patchright` Cloudflare & Turnstile Solver, Automated TLS SMTP/IMAPS Email Transport, and CodeQL/SAST/Gitleaks/Trivy CI Hardening).** This page is
 intentionally blunt — see also
 [`docs/ROADMAP.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/ROADMAP.md)
 in the repo, which this page summarizes.
@@ -17,7 +17,10 @@ meaningful fraction of target brokers, unattended, repeatably.
 | At least one verified real removal submission | ❌ Zero — automated web paths either require a live confirmed match or fail closed on CAPTCHA/account gates (issue #8), and the new email deletion workflow has been live-tested on synthetic data rather than a real confirmed removal |
 | Real-browser CAPTCHA/Turnstile solver | ✅ **Built-in by default (Spec 003 / PR #76)** — on-demand `patchright` solver reusing the container's Chromium under on-demand `Xvfb` (zero extra containers, single-slot mutex, SSRF/DNS/redirect guards, Web UI Settings toggle, and CIS-hardened Docker CI smoke test), with optional external `FLARESOLVERR_URL` / `TURNSTILE_SOLVER_URL` overrides (external-first with built-in fallback). Wired into `advancedbackgroundchecks`, `beenverified`, `thatsthem`, `searchpeoplefree`, `spokeo`, and `infotracer`. Free self-hosted reCAPTCHA v2 image/audio solving remains backlogged (issue #12) |
 | Email-based removal path | ✅ Shipped (issue #9, PR #63) — zero-credential `mailto:` / Copy default **plus** optional zero-dependency TLS-enforced SMTP (`465` TLS / `587` mandatory `STARTTLS`) and read-only IMAPS (`993`, `EXAMINE` + `BODY.PEEK`) transport with Purelymail, Migadu, Fastmail, and Custom presets, per-broker alias routing (`symbolic_subaddress`, `plus_subaddress`, `domain_prefix`), rolling 24h send caps, reply deduplication (`lastReplyMessageId`), vault-only masked App Passwords, verified compliance emails on 13/16 adapters, 25 privacy-law jurisdictions + California DROP, ≥60% match-gated deletion and follow-up letters, deterministic local reply triage, encrypted `BrokerEmailRequest` lifecycle, and Settings + Review Modal Section 4 UI |
-| Scheduled/recurring runs | ✅ Built and live-verified — `schedule-run` CLI command with vault settings, `dismissedCandidates`, reload-merge concurrency safety, shared stealth browser, and non-PII JSONL audit log |
+| Broad broker catalog | ✅ **Shipped (Spec 005 / PR #92)** — Two-Tier Broker Catalog combining 16 live-searchable Tier A adapters, 625 official California Data Broker Registry (CalPrivacy / CPPA) Tier B entries with Sensitive PI disclosure flags, encrypted user custom brokers, household exclusions / "Asks too much" skip-list, and CPPA CSV refresh |
+| Scheduled/recurring runs | ✅ **Shipped (Spec 006 / PR #93)** — zero-dependency built-in `InAppScheduler` inside the Web UI with opt-in Settings controls, live sidebar status badge, hardcoded search-only (`dryRun: true`) due re-checks (customizable 7–365 day cadence), read-only IMAPS reply sync, fail-closed vault-lock abort, and non-PII `.runs.jsonl` entries tagged `evidence.scheduled: true` |
+| First-class CPPA & Delete Act compliance | ✅ **Shipped (Spec 007 / PR #94)** — [`docs/PRIVACY_COMPLIANCE.md`](https://github.com/OptOutOS/optoutos/blob/main/docs/PRIVACY_COMPLIANCE.md) control matrix, upgraded California letters citing CCPA/CPRA & Delete Act (`11 CCR §§ 7021, 7026, 7027, 7612-7621`) with auto-triggered `Cal. Civ. Code § 1798.121` Sensitive PI clauses (without expanding user PII), multi-milestone statutory clocks (10bd ack / 15bd opt-out / 45d/90d deletion / AB 883 30-day cycle from 2027-01-01), encrypted per-person California DROP tracker + `11 CCR §§ 7063/7621` Authorized Agent permission template, default-redacted regulator evidence packet downloads, and non-PII Tier 1 MCP compliance metrics |
+| Tier 1 PII-free MCP server | ✅ **Shipped (Spec 004)** — `stdio` + opt-in TLS Streamable HTTP MCP server exposing strictly aggregate non-PII status, catalog, scheduler, and compliance metrics enforced by `assertNoPiiLeak()` |
 | **Local web GUI** | ✅ Shipped (issues #9, #13, #14, #15, PRs #51–#76) — Hono 5 local/LAN Web UI (`4173`) with default HTTPS (`OPTOUTOS_TLS=auto`), `HttpOnly; SameSite=Strict; Secure` session cookies, configurable inactivity auto-lock (which cancels active runs), strict CSP/clickjacking/Origin guards, BWS and passphrase unlock with exponential brute-force backoff and fail-closed LAN BWS unlock guard (`OPTOUTOS_WEB_UNLOCK_SECRET`), authenticated `/api/system/status` probes, encrypted **Settings** modal (including the Built-In Solver toggle), household/relationship CRUD with offline USPS Pub 28 + opt-in US Census address verification and per-person authorized-agent capacity roles, per-person broker dashboard, minimum-evidence-gated match scoring + tie warnings, targeted `candidateId` takedown, persistent encrypted **"Not me"** suppression + cross-broker doppelgänger scoring, Review & Request Transparency modal, and PII-free audit log viewer with **Copy Summary** and **Export JSON** (`GET /api/people/:id/logs/export`, PR #74) |
 | Packaged install (not "clone + npm build") | ✅ Shipped as CIS-hardened Docker / Rancher Desktop container (2026-12-14) — multi-stage `Dockerfile` (`mcr.microsoft.com/playwright:v1.66.0-noble`, non-root `pwuser`, SHA-256-verified `bws` v2.1.0), CIS-hardened `compose.yml` (`cap_drop: [ALL]`, `read_only: true` + `noexec,nosuid` `/tmp` tmpfs, `pids_limit: 512`, `mem_limit: 2g`, `no-new-privileges:true`, optional `--profile flaresolverr`, `--profile byparr`, and `--profile cli`), **HTTPS by default** (`OPTOUTOS_TLS=auto`), and `docs/DOCKER.md` + `docs/SECURITY_BENCHMARKS.md` (native desktop installer still deferred) |
 
@@ -91,14 +94,14 @@ covers:
   frontend syntax check, deterministic Vitest hygiene, architecture, and spec
   harness sensors (`repo-hygiene.test.ts`, `architecture-harness.test.ts`, and
   `spec-harness.test.ts`), structured Stage-0 GitHub Issue intake forms,
-  single-command `npm run verify`, and **667 passing tests across 70 test
-  files** (`packages/core` 533, `apps/cli` 41, and `apps/web` 93).
+  single-command `npm run verify`, and **688 passing tests across 77 test
+  files** (`packages/core` 577 across 58 files, and `apps/web` 111 across 19
+  files; the standalone `apps/cli` wrapper was retired into the cohesive Web UI
+  backed by `@optoutos/core`).
   The repository follows GitHub Flow (short-lived branches, Conventional
   Commits, squash-only PRs, and a client-side `.githooks/pre-push` guard
-  blocking direct pushes to `main`). The repository is currently private on
-  GitHub Free, so CodeQL (configured excluding captured-HTML test fixtures) is
-  gated on `private == false`, and GitHub branch protection / secret scanning
-  are inactive while private.
+  blocking direct pushes to `main`), with active CodeQL `security-extended`
+  scanning (excluding captured-HTML test fixtures).
 - **Linting runs on Rslint** (typescript-go native), not ESLint +
   `@typescript-eslint` — switched 2026-09-09/10 after TypeScript 7's new
   Go-based compiler broke `@typescript-eslint` compatibility outright.

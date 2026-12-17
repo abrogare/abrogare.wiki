@@ -33,7 +33,7 @@ your locally-stored full profile *on your own device*, and only submit a
 removal request once a match is confirmed with real confidence. The broker
 never receives more of your PII than the search step strictly required.
 
-## Current honest status (2026-12-16, PRs #62–#76 — Built-In Out-of-the-Box Cloudflare & Turnstile Solver, PII-Free Audit Log Export, Four New Live-Searchable US Broker Adapters, Repo-Native AI SDLC / Spec-First SDD Harness, Automated TLS SMTP/IMAPS Transport, and SAST/Trivy CI Hardening)
+## Current honest status (2026-12-17, PRs #62–#94 — Specs 004–007: Tier 1 PII-Free MCP Server, Two-Tier 625-Broker CalPrivacy Catalog + Custom Brokers & Exclusions, Built-In Recurring Scheduler, First-Class CalPrivacy / CPPA & Delete Act Compliance Matrix, Built-In Out-of-the-Box Cloudflare & Turnstile Solver, Automated TLS SMTP/IMAPS Transport, and SAST/CodeQL/Trivy CI Hardening)
 
 🚧 **Working spike / pre-alpha with a hardened core and functional local Web UI** — not yet an MVP. See
 [Project Status & MVP](Project-Status-and-MVP) for exactly what that means
