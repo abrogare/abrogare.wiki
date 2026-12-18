@@ -49,11 +49,11 @@ your locally-stored full profile *on your own device*, and only submit a
 removal request once a match is confirmed with real confidence. The broker
 never receives more of your PII than the search step strictly required.
 
-## Current honest status (2026-12-17, PRs #62–#106 — Specs 004–016: Multi-State CA/TX/OR Statutory Catalog Fusion [796 Built-In Brokers], Declarative Tier A Adapter Engine [47 Adapters / 21 Live-Searchable / 41 Verified Compliance Emails], Built-In Local ONNX reCAPTCHA v2 Solver, Full-Loop Re-Scan Verification & Encrypted Proof Artifacts, Parent-Company Cascade Suppression, Standalone Printable HTML Regulator Complaints, Zero-PII Progress Digest & `.ics` Calendar Check-Ins, State-First Guided Onboarding, Portable Encrypted Vault Backup/Restore, Full Privacy Shield Checklist, Anti-Enrichment Observed-Only Disclosure Gate, Tier 1 PII-Free MCP Server, Built-In Recurring Scheduler, and SAST/CodeQL/Trivy CI Hardening)
+## Current honest status (2026-12-18, PRs #62–#117 — Specs 004–016c: Waves 1, 2, & 3 Complete — Multi-State CA/TX/OR Statutory Catalog Fusion [796 Built-In Brokers], Declarative Tier A Adapter Engine [47 Adapters / 21 Live-Searchable / 41 Verified Compliance Emails], Built-In Local ONNX reCAPTCHA v2 Solver, Full-Loop Re-Scan Verification + Domain-Verified IMAPS Confirmation-Link Execution + AES-256-GCM Proof Artifacts & Inline Proof Viewer, Parent-Company Cascade Suppression, Standalone Printable HTML Regulator Complaints, Zero-PII Progress Digest & `.ics` Calendar Check-Ins, State-First Guided Onboarding, Portable Encrypted Vault Backup/Restore, 22-Module Wave 3 Privacy Shield + Protected Consumer Minor Freeze Letters, Deterministic Local Mock-Broker Full-Loop E2E, Anti-Enrichment Observed-Only Disclosure Gate, Tier 1 PII-Free MCP Server, Built-In Recurring Scheduler, and CodeQL/actionlint/zizmor/Trivy/Cosign CI Hardening)
 
-🚧 **Working spike / pre-alpha with a hardened core and functional local Web UI** — not yet an MVP. See
-[Project Status & MVP](Project-Status-and-MVP) for exactly what that means
-and what's missing.
+🚧 **Waves 1, 2, & 3 complete (pre-alpha with hardened core, full Consumer Web UI, and deterministic mock-broker E2E)** — next milestone is **Spec 017** (1-Click Desktop Companion + Optional Free Zero-Knowledge E2EE Sync). See
+[Project Status & MVP](Project-Status-and-MVP) for exactly what is shipped and verified
+and what's next.
 
 ## Pages in this wiki
 
