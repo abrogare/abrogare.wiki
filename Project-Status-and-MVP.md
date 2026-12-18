@@ -1,6 +1,6 @@
 # Project Status & MVP
 
-**Last updated: 2026-12-17 (PRs #62–#101 — Specs `004`–`012`: Built-In Local ONNX reCAPTCHA v2 Solver & Optional FOSS Sidecar, FOSS Zero-Knowledge Vision, Anti-Enrichment & Observed-Only Disclosure Gate, Abrogare Rebrand, Privacy Command Dashboard & Unattended Scheduler, Tier 1 PII-Free MCP Server, Two-Tier Broker Catalog with 625 official CalPrivacy Registry entries + custom brokers & exclusions, Built-In Recurring In-App Scheduler, First-Class CalPrivacy / CPPA & California Delete Act Compliance Matrix, Maiden / Former Names & Name Aliases, Built-In `patchright` Cloudflare & Turnstile Solver, Automated TLS SMTP/IMAPS Email Transport, and CodeQL/SAST/Gitleaks/Trivy CI Hardening).** This page is
+**Last updated: 2026-12-17 (PRs #62–#106 — Specs `004`–`016`: Built-In Local ONNX reCAPTCHA v2 Solver, Multi-State CA/TX/OR Statutory Catalog Fusion [796 built-in brokers], Declarative Tier A Adapter Engine [47 adapters / 21 live-searchable / 41 verified compliance emails], Full-Loop Re-Scan Verification + Encrypted Proof Artifacts + Cascade Suppression + Printable HTML Regulator Complaints + Zero-PII Progress Digest, Guided State-First Onboarding + Portable Encrypted Backup/Restore + Zero-PII `.ics` Calendar Check-Ins + 10 Official Privacy Shield Modules, Anti-Enrichment Observed-Only Disclosure Gate, Tier 1 PII-Free MCP Server, Built-In Recurring Scheduler, First-Class CPPA & Delete Act Compliance Matrix, and CodeQL/SAST/Gitleaks/Trivy CI Hardening).** This page is
 intentionally blunt — see also
 [`docs/ROADMAP.md`](https://github.com/abrogare/abrogare/blob/main/docs/ROADMAP.md)
 in the repo, which this page summarizes.
@@ -13,11 +13,13 @@ meaningful fraction of target brokers, unattended, repeatably.
 
 | Requirement | Status |
 |---|---|
-| Real working search for 6+/12 brokers | ✅ **10/16 live-searchable out of the box** — `advancedbackgroundchecks`, `beenverified`, `instantcheckmate`, `intelius` (clean HTTP 404 fix in PR #74), `peoplefinders`, `searchpeoplefree`, `spokeo`, `thatsthem` (2026 Tailwind DOM fix in PR #76), `truthfinder`, and `usphonebook` all work without external sidecar containers via Playwright + the built-in on-demand `patchright` solver (Spec 003 / PR #76); remaining 6 honestly fail closed with `requires_manual_verification` (0 PII sent; `clustrmaps` DNS-sinkholed to `127.0.0.1`, `radaris` transferred 2026-08-27) |
-| At least one verified real removal submission | ❌ Zero — automated web paths either require a live confirmed match or fail closed on CAPTCHA/account gates (issue #8), and the new email deletion workflow has been live-tested on synthetic data rather than a real confirmed removal |
+| Real working search across people-search brokers | ✅ **21/47 Tier A live-searchable out of the box (Spec 014 / PR #104)** — 16 hand-crafted + 31 Zod-validated declarative adapters (`addresses`, `advancedbackgroundchecks`, `allpeople`, `anywho`, `beenverified`, `cyberbackgroundchecks`, `freepeopledirectory`, `instantcheckmate`, `intelius`, `mylife`, `peoplefinders`, `searchpeoplefree`, `smartbackgroundchecks`, `spokeo`, `thatsthem`, `truthfinder`, `usapeoplesearch`, `usphonebook`, `ussearch`, `veripages`, `zabasearch`), all independently live-probed `2026-12-17`; remaining 26 honestly fail closed with `requires_manual_verification` (0 PII sent) |
+| At least one verified real removal submission | ❌ Zero — automated web paths either require a live confirmed match or fail closed on CAPTCHA/account gates (issue #8), and the email deletion workflow has been live-tested on synthetic data rather than a real confirmed removal |
 | Real-browser CAPTCHA/Turnstile/reCAPTCHA solver | ✅ **Built-in by default (Spec 003 / PR #76 + Spec 012 / PR #101)** — on-demand `patchright` solver reusing the container's Chromium under on-demand `Xvfb` (zero extra containers, single-slot mutex, SSRF/DNS/redirect guards, Web UI Settings toggle, and CIS-hardened Docker CI smoke test) **plus** a built-in zero-API local CPU ONNX reCAPTCHA v2 tile classifier (`onnxruntime-node` + SHA-256-pinned 14-class `recaptcha_cls_s.onnx` pre-baked in Docker, live-verified `4/5` against Google's demo), with optional self-hosted FOSS overrides (`FLARESOLVERR_URL`, `TURNSTILE_SOLVER_URL`, `ABROGARE_RECAPTCHA_SOLVER_URL`; paid CAPTCHA farms permanently banned; issue `#12` closed) |
-| Email-based removal path | ✅ Shipped (issue #9, PR #63) — zero-credential `mailto:` / Copy default **plus** optional zero-dependency TLS-enforced SMTP (`465` TLS / `587` mandatory `STARTTLS`) and read-only IMAPS (`993`, `EXAMINE` + `BODY.PEEK`) transport with Purelymail, Migadu, Fastmail, and Custom presets, per-broker alias routing (`symbolic_subaddress`, `plus_subaddress`, `domain_prefix`), rolling 24h send caps, reply deduplication (`lastReplyMessageId`), vault-only masked App Passwords, verified compliance emails on 13/16 adapters, 25 privacy-law jurisdictions + California DROP, ≥60% match-gated deletion and follow-up letters, deterministic local reply triage, encrypted `BrokerEmailRequest` lifecycle, and Settings + Review Modal Section 4 UI |
-| Broad broker catalog | ✅ **Shipped (Spec 005 / PR #92)** — Two-Tier Broker Catalog combining 16 live-searchable Tier A adapters, 625 official California Data Broker Registry (CalPrivacy / CPPA) Tier B entries with Sensitive PI disclosure flags, encrypted user custom brokers, household exclusions / "Asks too much" skip-list, and CPPA CSV refresh |
+| Email-based removal path | ✅ Shipped (issue #9, PR #63, expanded in PR #104 & #105) — zero-credential `mailto:` / Copy default **plus** optional zero-dependency TLS-enforced SMTP (`465` TLS / `587` mandatory `STARTTLS`) and read-only IMAPS (`993`, `EXAMINE` + `BODY.PEEK`) transport with Purelymail, Migadu, Fastmail, and Custom presets, per-broker alias routing, rolling 24h send caps, reply deduplication, vault-only masked App Passwords, verified public compliance emails on **41/47** Tier A adapters and **574/749** Tier B registry brokers, 25 privacy-law jurisdictions + California DROP, ≥60% match-gated letters, local reply triage, and domain-bound SSRF-hardened confirmation-link verification |
+| Broad multi-state broker catalog | ✅ **Shipped (Spec 005 / PR #92 + Spec 013 / PR #103 + Spec 014 / PR #104)** — Two-Tier Multi-State Broker Catalog combining **47 Tier A** people-search adapters, **749 official Tier B** statutory registry entries fused cleanly from California CalPrivacy/CPPA (`625`), Texas SOS Ch. 510 (`433`, with breach & known-child disclosures), and Oregon DFR (`399`) + VT Act 138 (`2027-01-01`) hook (**796 built-in brokers** total, 20 parent-company cascade families, 454 multi-state entries, zero personal employee emails in git), plus encrypted user custom brokers and household exclusions |
+| Full-loop verification, proof, cascade, & escalation | ✅ **Shipped (Spec 015 / PR #105)** — automated re-scan verification (`verified_gone` / `reappeared` / `still_listed`) overriding broker self-reported `done_claimed` in the "Needs You" inbox, AES-256-GCM + AAD encrypted proof artifacts (2 MiB cap, SHA-256 integrity), parent-company cascade suppression planner, standalone zero-CDN printable HTML regulator complaint packets (`?format=html`), and strictly zero-PII household progress digests (`GET /api/digest` + Tier 1 MCP `abrogare_get_progress_digest`) |
+| Consumer onboarding, backup/restore, `.ics`, & Privacy Shield | ✅ **Shipped (Spec 016 / PR #106)** — state-first Guided Onboarding Plan (`GET /api/onboarding/plan`), portable OWASP scrypt + AES-256-GCM encrypted backup/restore with `dryRun` preview (`POST /api/backup/export`, `POST /api/backup/restore`), RFC 5545 strictly zero-PII repeating `.ics` check-in calendar (`GET /api/calendar/checkins.ics`), and 10 official free HTTPS-only Full Privacy Shield modules (Equifax, Experian, TransUnion, Innovis, ChexSystems, OptOutPrescreen, FTC Do Not Call, LexisNexis, CA DROP, FTC IdentityTheft.gov) |
 | Scheduled/recurring runs | ✅ **Shipped (Spec 006 / PR #93)** — zero-dependency built-in `InAppScheduler` inside the Web UI with opt-in Settings controls, live sidebar status badge, hardcoded search-only (`dryRun: true`) due re-checks (customizable 7–365 day cadence), read-only IMAPS reply sync, fail-closed vault-lock abort, and non-PII `.runs.jsonl` entries tagged `evidence.scheduled: true` |
 | First-class CPPA & Delete Act compliance | ✅ **Shipped (Spec 007 / PR #94)** — [`docs/PRIVACY_COMPLIANCE.md`](https://github.com/abrogare/abrogare/blob/main/docs/PRIVACY_COMPLIANCE.md) control matrix, upgraded California letters citing CCPA/CPRA & Delete Act (`11 CCR §§ 7021, 7026, 7027, 7612-7621`) with auto-triggered `Cal. Civ. Code § 1798.121` Sensitive PI clauses (without expanding user PII), multi-milestone statutory clocks (10bd ack / 15bd opt-out / 45d/90d deletion / AB 883 30-day cycle from 2027-01-01), encrypted per-person California DROP tracker + `11 CCR §§ 7063/7621` Authorized Agent permission template, default-redacted regulator evidence packet downloads, and non-PII Tier 1 MCP compliance metrics |
 | Anti-enrichment & observed-only gate | ✅ **Shipped (Spec 011 / PR #98)** — structural `buildObservedOnlyProfile()` & `enforceObservedOnlyGate()` enforcement guaranteeing Tier A removal forms and emails transmit strictly broker-observed fields plus a reply alias (never handing a broker fresher legal names, addresses, phones, or emails than it published), plus strict network-egress architecture-harness tests |
@@ -96,8 +98,8 @@ covers:
   frontend syntax check, deterministic Vitest hygiene, architecture, and spec
   harness sensors (`repo-hygiene.test.ts`, `architecture-harness.test.ts`, and
   `spec-harness.test.ts`), structured Stage-0 GitHub Issue intake forms,
-  single-command `npm run verify`, and **701 passing tests across 77 test
-  files** (`packages/core` 589 across 58 files, and `apps/web` 112 across 19
+  single-command `npm run verify`, and **804 passing tests across 90 test
+  files** (`packages/core` 682 across 68 files, and `apps/web` 122 across 22
   files; the standalone `apps/cli` wrapper was retired into the cohesive Web UI
   backed by `@abrogare/core`).
   The repository follows GitHub Flow (short-lived branches, Conventional
@@ -108,19 +110,11 @@ covers:
   `@typescript-eslint` — switched 2026-09-09/10 after TypeScript 7's new
   Go-based compiler broke `@typescript-eslint` compatibility outright.
 
-## Immediate priorities (in order, revised 2026-12-15)
+## Immediate priorities (in order, revised 2026-12-17)
 
-1. **A first real, verified removal submission** (issue #8) — zero have
-   happened across the project's life; still the single most important
-   unmet milestone (now testable end to end via the automated Purelymail /
-   Migadu SMTP + IMAPS email workflow or automated web paths).
-2. **Live post-submit DOM capture for InfoTracer and BeenVerified's 13-state
-   portal** — both solver-backed search paths are wired and fail closed on
-   unrecognized HTML (`UNVERIFIED_RESULT_DOM`), awaiting first live capture
-   with a local Turnstile/FlareSolverr daemon on a non-rate-limited IP.
-3. **Self-hosted reCAPTCHA v2 solver** (issue #12) — backlogged; no clean,
-   free, Playwright-automatable option found yet for ABC/USPhonebook's
-   real reCAPTCHA gates.
+1. **A first real, verified removal submission on live household data** (issue #8) — end-to-end verification of the full loop (search → match → email/web opt-out → confirmation-link verification → re-scan `verified_gone`).
+2. **Web UI frontend views for Specs 015 & 016 APIs** — wire the newly shipped backend routes (`/api/onboarding/plan`, `/api/privacy-shield`, `/api/backup/export|restore`, `/api/calendar/checkins.ics`, `/api/digest`, printable `?format=html` complaints, and cascade suppression) into intuitive one-click UI panels in `apps/web/public/`.
+3. **Spec 017 — 1-Click Desktop Packaging & Optional Zero-Knowledge E2EE Sync** — standalone zero-Docker desktop companion + BYO encrypted WebDAV/S3 sync + signed catalog/adapter update manifest.
 
 See [Broker Coverage Status](Broker-Coverage-Status) for the live,
 per-broker breakdown.

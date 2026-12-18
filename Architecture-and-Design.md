@@ -7,16 +7,17 @@ in the repo — this page is a summary; the repo file is authoritative.
 ## High-level layout
 
 ```
-packages/core     — broker registry, removal engine, request throttler and
-                     rate-limit cooldowns, PII-source abstraction, multi-person
-                     encrypted household store, email deletion and reply-triage
-                     engine, Playwright/FlareSolverr adapters, and deterministic
-                     hygiene, architecture, and spec harness tests (shared by
-                     every surface)
-apps/cli          — local-first CLI client (built, working)
+packages/core     — two-tier multi-state broker catalog (47 Tier A + 749 CA/TX/OR
+                     Tier B = 796 built-in brokers), declarative adapter engine,
+                     anti-enrichment removal engine, built-in patchright + local
+                     ONNX reCAPTCHA v2 solver, request throttler & cooldowns,
+                     encrypted household vault, automated TLS SMTP/IMAPS engine,
+                     re-scan verification/proof/cascade/escalation modules,
+                     onboarding/encrypted backup/zero-PII .ics/Privacy Shield,
+                     Tier 1 PII-free MCP server, and deterministic Vitest
+                     hygiene/architecture/spec harness tests
 apps/web          — local/LAN HTTPS Hono 5 Web UI (default 127.0.0.1:4173 over
-                     HTTPS, opt-in hardened LAN Docker — built, working)
-apps/cloud        — (scaffolded, de-scoped) Terraform + Lambda, see below
+                     HTTPS, opt-in CIS-hardened LAN Docker — built, working)
 ```
 
 ## The core data flow

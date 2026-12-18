@@ -49,7 +49,7 @@ your locally-stored full profile *on your own device*, and only submit a
 removal request once a match is confirmed with real confidence. The broker
 never receives more of your PII than the search step strictly required.
 
-## Current honest status (2026-12-17, PRs #62–#101 — Specs 004–012: Built-In Local ONNX reCAPTCHA v2 Solver & Optional FOSS Sidecar, FOSS Zero-Knowledge Vision, Anti-Enrichment Observed-Only Disclosure Gate, Abrogare Rebrand, Overview Dashboard & Unattended Scheduler, Tier 1 PII-Free MCP Server, Two-Tier 625-Broker CalPrivacy Catalog + Custom Brokers & Exclusions, Built-In Recurring Scheduler, First-Class CalPrivacy / CPPA & Delete Act Compliance Matrix, Maiden / Former Names & Name Aliases, Built-In Out-of-the-Box Cloudflare & Turnstile Solver, Automated TLS SMTP/IMAPS Transport, and SAST/CodeQL/Trivy CI Hardening)
+## Current honest status (2026-12-17, PRs #62–#106 — Specs 004–016: Multi-State CA/TX/OR Statutory Catalog Fusion [796 Built-In Brokers], Declarative Tier A Adapter Engine [47 Adapters / 21 Live-Searchable / 41 Verified Compliance Emails], Built-In Local ONNX reCAPTCHA v2 Solver, Full-Loop Re-Scan Verification & Encrypted Proof Artifacts, Parent-Company Cascade Suppression, Standalone Printable HTML Regulator Complaints, Zero-PII Progress Digest & `.ics` Calendar Check-Ins, State-First Guided Onboarding, Portable Encrypted Vault Backup/Restore, Full Privacy Shield Checklist, Anti-Enrichment Observed-Only Disclosure Gate, Tier 1 PII-Free MCP Server, Built-In Recurring Scheduler, and SAST/CodeQL/Trivy CI Hardening)
 
 🚧 **Working spike / pre-alpha with a hardened core and functional local Web UI** — not yet an MVP. See
 [Project Status & MVP](Project-Status-and-MVP) for exactly what that means

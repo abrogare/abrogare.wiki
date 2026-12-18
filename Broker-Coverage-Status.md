@@ -3,7 +3,7 @@
 Full detail, including per-broker verification notes, lives in
 [`docs/BROKER_STATUS.md`](https://github.com/abrogare/abrogare/blob/main/docs/BROKER_STATUS.md)
 in the repo (kept current there — this page summarizes the state as of
-2026-12-16, through Round 22 / PR #76).
+2026-12-17, through PR #106 / Specs 013–016: **796 built-in brokers** = **47 Tier A people-search adapters** + **749 official CA/TX/OR multi-state Tier B registry entries**).
 
 | Broker | Search | Removal / Web Opt-Out | Verified Compliance Email | Notes |
 |---|---|---|---|---|
@@ -24,12 +24,13 @@ in the repo (kept current there — this page summarizes the state as of
 | ClustrMaps | ❌ Offline / DNS-sinkholed (`blocked_manual`, `optOutCapability: unavailable`) | ❌ Offline | *None (undefined)* | Registered in Round 18 as fail-closed offline stub; authoritative `srv53.org` resolves `clustrmaps.com` to `127.0.0.1` |
 | Radaris | ❌ No longer operating (`blocked_manual`, `optOutCapability: unavailable`) | ❌ Discontinued | *None (undefined)* | `radaris.com` was transferred by NJ Superior Court default judgment on 2026-08-27 (*Atlas Data Privacy Corp v. Radaris.com*, Daniel's Law); adapter fails closed without navigating |
 
-## Summary
+## Summary (Updated 2026-12-17, PR #104 / Spec 014 + PR #103 / Spec 013)
 
-- **10 of 16 registered brokers** support live search **out of the box** via Playwright + the built-in on-demand `patchright` solver (`advancedbackgroundchecks`, `beenverified`, `instantcheckmate`, `intelius`, `peoplefinders`, `searchpeoplefree`, `spokeo`, `thatsthem`, `truthfinder`, and `usphonebook`) — no external FlareSolverr, Byparr, or Turnstile sidecars required (`FLARESOLVERR_URL` / `TURNSTILE_SOLVER_URL` remain optional overrides).
-- **13 of 16 registered brokers** have live-verified compliance email contacts for match-gated legal deletion letters and local reply triage in the Web UI Review modal (`clustrmaps`, `publicdatausa`, and `radaris` are intentionally `undefined`).
-- **4 active manual-only / solver-pending brokers** (`checkpeople`, `infotracer`, `publicdatausa`, and `whitepages`) and **2 offline/transferred brokers** (`clustrmaps` and `radaris`) honestly report `requires_manual_verification` with **0 PII sent**.
-- **0 of 16** brokers have completed a real verified removal submission end to end yet (issue #8).
+- **796 built-in brokers total:** **47 Tier A US people-search adapters** (the 16 hand-crafted adapters detailed above plus **31 Zod-validated declarative adapters** added in Spec 014 / PR #104) + **749 official Tier B multi-state statutory registry entries** cleanly fused from California CPPA (`625`), Texas SOS Ch. 510 (`433`), and Oregon DFR (`399`) + VT 2027 hook.
+- **21 of 47 Tier A adapters** support live search **out of the box** via Playwright + the built-in on-demand `patchright` solver (`addresses`, `advancedbackgroundchecks`, `allpeople`, `anywho`, `beenverified`, `cyberbackgroundchecks`, `freepeopledirectory`, `instantcheckmate`, `intelius`, `mylife`, `peoplefinders`, `searchpeoplefree`, `smartbackgroundchecks`, `spokeo`, `thatsthem`, `truthfinder`, `usapeoplesearch`, `usphonebook`, `ussearch`, `veripages`, and `zabasearch`) — no external FlareSolverr, Byparr, or Turnstile sidecars required (`FLARESOLVERR_URL` / `TURNSTILE_SOLVER_URL` / `ABROGARE_RECAPTCHA_SOLVER_URL` remain optional FOSS overrides).
+- **41 of 47 Tier A adapters** and **574 of 749 Tier B entries** have verified public role-based compliance emails for match-gated legal deletion letters and local reply triage (zero personal employee emails stored in git).
+- **26 remaining Tier A adapters** (manual/CAPTCHA/account-gated or offline/transferred like `clustrmaps` and `radaris`) honestly report `requires_manual_verification` with **0 PII sent**.
+- **0 of 47** brokers have completed a real verified removal submission end to end on live household data yet (issue #8).
 - **Scope policy (2026-09-10, issue #11, closed):** no broker is ever
   dropped permanently for having an unusual shape (account-gating,
   email-only confirmation, etc.) — those brokers are deprioritized by
