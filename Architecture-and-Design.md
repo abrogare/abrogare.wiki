@@ -8,16 +8,27 @@ in the repo — this page is a summary; the repo file is authoritative.
 
 ```
 packages/core     — two-tier multi-state broker catalog (47 Tier A + 749 CA/TX/OR
-                     Tier B = 796 built-in brokers), declarative adapter engine,
-                     anti-enrichment removal engine, built-in patchright + local
-                     ONNX reCAPTCHA v2 solver, request throttler & cooldowns,
-                     encrypted household vault, automated TLS SMTP/IMAPS engine,
+                     Tier B = 796 built-in brokers), declarative adapter engine
+                     with bounded multi-page pagination, anti-enrichment removal
+                     engine, built-in patchright + local ONNX reCAPTCHA v2
+                     solver, request throttler & cooldowns, encrypted household
+                     vault, zero-dependency encrypted SQLite WAL operational
+                     engine (`node:sqlite`, unlimited observed listings,
+                     14-stage lifecycle/SLA tracker, durable 8-job runner,
+                     smart channel router), automated TLS SMTP/IMAPS engine,
                      re-scan verification/proof/cascade/escalation modules,
+                     BYO zero-knowledge E2EE sync (Folder/WebDAV/S3),
                      onboarding/encrypted backup/zero-PII .ics/Privacy Shield,
                      Tier 1 PII-free MCP server, and deterministic Vitest
                      hygiene/architecture/spec harness tests
 apps/web          — local/LAN HTTPS Hono 5 Web UI (default 127.0.0.1:4173 over
-                     HTTPS, opt-in CIS-hardened LAN Docker — built, working)
+                     HTTPS, opt-in CIS-hardened LAN Docker, persistent match
+                     review queue, SQLite timeline/SLA drawer, durable job queue
+                     controls, and Playwright Chromium HTTPS E2E)
+apps/desktop      — native Tauri 2 desktop wrapper supervising the local
+                     loopback `@abrogare/web` sidecar on Linux, macOS, & Windows
+site              — zero-backend static site generator for `abrogare.org` built
+                     directly from `@abrogare/core` catalog & docs
 ```
 
 ## The core data flow
@@ -74,13 +85,24 @@ chokepoint (`runRemoval()`), not left to per-adapter discipline.
   `spec-harness.test.ts`) rather than external CLI scaffolding (`spec-kit`,
   `OpenSpec`, `BMAD`, or `Kiro`).
 
-## Storage backends
+## Storage backends & operational engine
 
-Two implementations of one `PeopleStore` interface:
-- `LocalEncryptedFileStore` — fully offline, AES-256-GCM, scrypt-derived key.
+Two implementations of one `PeopleStore` interface for the household vault:
+- `LocalEncryptedFileStore` — fully offline, AES-256-GCM, OWASP scrypt-derived key.
   No passphrase recovery by design.
 - `BitwardenSecretsPeopleStore` — delegates encryption-at-rest/backup to
   Bitwarden Secrets Manager.
+
+Paired with a local encrypted operational database (`packages/core/src/engine-db/`, Spec 022 / PR #139):
+- **Encrypted SQLite WAL Engine (`node:sqlite`):** zero external runtime dependencies,
+  row-level AES-256-GCM + row-bound AAD (`table|rowId|personId|brokerId`) keyed strictly
+  from a vault-resident `engineDbKey` (zeroed on lock/close), 128-bit keyed HMAC-SHA256
+  digests for `candidate_id` and `dedupe_key`, DISA DB SRG PRAGMA hardening (`secure_delete=ON`,
+  `temp_store=MEMORY`, `trusted_schema=OFF`, `cell_size_check=ON`, `synchronous=FULL`,
+  `0700`/`0600` file permissions), unlimited `observed_listings` history, 14-stage
+  `broker_lifecycle` + append-only `broker_events`, encrypted `email_messages`, and a
+  crash-recoverable `DurableJobRunner` driving all 8 autonomous removal/verification jobs
+  (Spec 023 / PR #140).
 
 See [Requirements](Requirements) for the full functional/non-functional
 requirements list this design satisfies.

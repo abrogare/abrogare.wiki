@@ -49,11 +49,15 @@ your locally-stored full profile *on your own device*, and only submit a
 removal request once a match is confirmed with real confidence. The broker
 never receives more of your PII than the search step strictly required.
 
-## Current honest status (2026-12-18, PRs #62–#117 — Specs 004–016c: Waves 1, 2, & 3 Complete — Multi-State CA/TX/OR Statutory Catalog Fusion [796 Built-In Brokers], Declarative Tier A Adapter Engine [47 Adapters / 21 Live-Searchable / 41 Verified Compliance Emails], Built-In Local ONNX reCAPTCHA v2 Solver, Full-Loop Re-Scan Verification + Domain-Verified IMAPS Confirmation-Link Execution + AES-256-GCM Proof Artifacts & Inline Proof Viewer, Parent-Company Cascade Suppression, Standalone Printable HTML Regulator Complaints, Zero-PII Progress Digest & `.ics` Calendar Check-Ins, State-First Guided Onboarding, Portable Encrypted Vault Backup/Restore, 22-Module Wave 3 Privacy Shield + Protected Consumer Minor Freeze Letters, Deterministic Local Mock-Broker Full-Loop E2E, Anti-Enrichment Observed-Only Disclosure Gate, Tier 1 PII-Free MCP Server, Built-In Recurring Scheduler, and CodeQL/actionlint/zizmor/Trivy/Cosign CI Hardening)
+## Current honest status (2026-12-21, PRs #62–#140 — Specs 004–023 Complete)
 
-🚧 **Waves 1, 2, & 3 complete (pre-alpha with hardened core, full Consumer Web UI, and deterministic mock-broker E2E)** — next milestone is **Spec 017** (1-Click Desktop Companion + Optional Free Zero-Knowledge E2EE Sync). See
-[Project Status & MVP](Project-Status-and-MVP) for exactly what is shipped and verified
-and what's next.
+🚧 **Core engine, encrypted SQLite operational pipeline, Web UI, Tauri 2 Desktop wrapper, Zero-Knowledge E2EE Sync, and `abrogare.org` static site are shipped and verified in CI (900 passing tests across 110 test files, 0 open code-scanning alerts)** — including:
+- **Multi-State Statutory Catalog & Declarative Adapters (Specs 005, 013, 014):** **796 built-in brokers** (47 Tier A adapters — 21 live-searchable out of the box, 41 verified compliance emails — plus 749 official CA/TX/OR statutory Tier B registries).
+- **Local Anti-Bot Solvers & Anti-Enrichment Gate (Specs 003, 011, 012):** Built-in `patchright` Cloudflare/Turnstile solver + local CPU ONNX reCAPTCHA v2 tile classifier, plus strict observed-only deletion disclosures.
+- **Persistent Match Review, Encrypted SQLite WAL Engine, & Autonomous Pipeline (Specs 021, 022, 023 / PRs #137, #139, #140):** Persistent vault match review queue, zero-dependency `node:sqlite` operational engine with row-level AES-256-GCM + AAD and keyed HMAC-SHA256 digests, unlimited historical observed listings, 14-stage broker lifecycle & SLA tracking, crash-recoverable 8-job durable worker (`search_broker`, `web_opt_out`, `email_opt_out`, `email_follow_up`, `imap_sync`, `confirm_link`, `verify_removal`, `health_probe`), smart channel router with automatic Web → Email failover, multi-page search pagination (same-origin HTTPS, bounded to 5–10 pages / 500 candidates), and SSRF-hardened confirmation-link clicking.
+- **Desktop, Sync, Email UX, & Public Site (Specs 017, 018, 019, 020):** Native Tauri 2 cross-platform Desktop wrapper (`linux-x64`, `macos-arm64`, `windows-x64`), optional zero-knowledge BYO Folder/WebDAV/S3 E2EE Sync + Ed25519 signed catalog manifests, streamlined TLS SMTP/IMAPS setup & DNS checks (`docs/EMAIL_SETUP.md`), Tier 1 PII-free MCP server, and the zero-backend `abrogare.org` static site.
+
+See [Project Status & MVP](Project-Status-and-MVP) for the exact breakdown of what is verified and what remains before `v0.1.0`.
 
 ## Pages in this wiki
 
